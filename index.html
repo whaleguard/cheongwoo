@@ -16,7 +16,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"청우 (靑雨)","servesCuisine":["Japanese","Sashimi","Izakaya"],
 "address":{"@type":"PostalAddress","streetAddress":"해운대해변로209번길 8-12 2층","addressLocality":"해운대구","addressRegion":"부산","postalCode":"48093","addressCountry":"KR"},
-"telephone":"+82-51-743-3448","openingHours":"Mo-Sa 17:30-23:40","priceRange":"₩₩₩","acceptsReservations":"True"}
+"telephone":"+82-51-743-3448","openingHours":"Mo-Sa 17:30-23:40","priceRange":"₩₩₩","acceptsReservations":"True","hasMap":"https://place.map.kakao.com/27588365","sameAs":["https://m.place.naver.com/restaurant/37427301/home","https://place.map.kakao.com/27588365"]}
 </script>
 <style>
 /*
@@ -256,6 +256,21 @@ section{position:relative}
 .route span{display:block;color:var(--muted);font-size:14px;margin-top:8px;word-break:keep-all}
 .route small{font:400 11px/1 var(--latin);letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
 
+/* online */
+.online{padding:clamp(90px,11vw,160px) var(--pad);border-top:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 clamp(24px,4vw,60px);margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--line)}
+.links a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s,color .35s}
+.links a:hover{padding-left:10px;color:var(--amber)}
+.pf{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t,#fff);font:600 14px/1 system-ui,sans-serif}
+.lt b{display:block;font:400 21px/1.3 var(--serif)}
+.lt small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.ar{font-size:20px;color:var(--amber)}
+.share{margin-top:30px;color:var(--muted);font-size:14px}
+.share b{color:var(--paper);font-weight:400;margin-left:8px}
+.sns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.sns a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font:600 11px/1 system-ui,sans-serif;color:var(--muted)}
+.sns a:hover{border-color:var(--amber);color:var(--amber)}
+
 footer{padding:56px var(--pad) 40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
 footer .flogo{display:flex;align-items:flex-end;gap:16px}
 footer .flogo b{font:400 54px/1 var(--brush)}
@@ -324,7 +339,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   <a class="brand" href="#top" aria-label="청우 홈"><b>青雨</b><span>CHEONGWOO</span></a>
   <nav class="nav" aria-label="주 메뉴">
     <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
+    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#online" data-i="n7">후기</a><a href="#visit" data-i="n6">오시는 길</a>
   </nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language">
@@ -336,7 +351,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 </header>
 <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
   <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
+  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#online" data-i="n7">후기</a><a href="#visit" data-i="n6">오시는 길</a>
   <a class="tel" href="tel:0517433448">☎ 051-743-3448</a>
 </nav>
 
@@ -466,6 +481,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <a class="bignum" href="tel:0517433448">051 · 743 · 3448</a>
     <div class="actions">
       <a class="cta fill" href="tel:0517433448" data-i="call">전화 예약</a>
+      <a class="cta" href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener" data-i="naverP">네이버 플레이스 ↗</a>
       <a class="cta" href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener" data-i="kakao">카카오맵에서 보기 ↗</a>
     </div>
     <div class="badges"><span data-i="b1">월–토 17:30 – 23:40</span><span data-i="b2">콜키지 무료</span><span data-i="b3">단체석</span><span data-i="b4">건물 앞 주차</span></div>
@@ -486,7 +502,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <div class="actions">
       <a class="cta fill" href="https://map.kakao.com/link/to/27588365" target="_blank" rel="noopener" data-i="route">길찾기 ↗</a>
       <a class="cta" href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener">카카오맵 ↗</a>
-      <a class="cta" href="https://map.naver.com/p/search/%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener">네이버지도 ↗</a>
+      <a class="cta" href="https://m.place.naver.com/restaurant/37427301/location" target="_blank" rel="noopener">네이버지도 ↗</a>
     </div>
   </div>
   <div class="map">
@@ -502,11 +518,28 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 </div>
 </main>
 
+<section class="online" id="online" aria-labelledby="onH">
+  <div class="online-head rv">
+    <p class="label">Reviews &amp; Social</p>
+    <h2 class="h2" id="onH" data-i="onH">청우를 다녀간 분들의 이야기</h2>
+    <p class="body" data-i="onB">네이버 플레이스와 카카오맵의 방문 후기, 블로그 리뷰, 인스타그램 사진에서 청우의 요즘 모습을 확인하세요.</p>
+  </div>
+  <ul class="links">
+    <li class="rv"><a href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">N</span><span class="lt"><b data-i="l1">네이버 플레이스</b><small data-i="l1s">영업 정보 · 메뉴 · 예약 · 길찾기</small></span><span class="ar">↗</span></a></li>
+    <li class="rv"><a href="https://m.place.naver.com/restaurant/37427301/review/visitor" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">N</span><span class="lt"><b data-i="l2">네이버 방문자 리뷰</b><small data-i="l2s">영수증 인증 후기와 사진</small></span><span class="ar">↗</span></a></li>
+    <li class="rv"><a href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">B</span><span class="lt"><b data-i="l3">블로그 후기</b><small data-i="l3s">청우정식·모둠사시미 방문기</small></span><span class="ar">↗</span></a></li>
+    <li class="rv"><a href="https://place.map.kakao.com/27588365#comment" target="_blank" rel="noopener"><span class="pf" style="--c:#fee500;--t:#191919">K</span><span class="lt"><b data-i="l4">카카오맵 후기</b><small data-i="l4s">별점과 방문 후기</small></span><span class="ar">↗</span></a></li>
+    <li class="rv"><a href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%B2%AD%EC%9A%B0/" target="_blank" rel="noopener" id="igLink"><span class="pf" style="--c:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">IG</span><span class="lt"><b id="igName">#해운대청우</b><small data-i="l5s">인스타그램에 올라온 청우의 사진</small></span><span class="ar">↗</span></a></li>
+  </ul>
+  <p class="share rv"><span data-i="tag">방문 사진을 올릴 때</span> <b>#해운대청우 #청우이자카야</b></p>
+</section>
+
 <footer>
   <div class="flogo"><b>青雨</b><span class="seal">靑雨</span></div>
   <div class="fine">
     <div>청우 · 부산 해운대구 해운대해변로209번길 8-12 2층</div>
     <div><a href="tel:0517433448">051-743-3448</a> · <span data-i="hours">월–토 17:30 – 23:40</span> · <a href="#top" data-i="top">맨 위로 ↑</a></div>
+    <div class="sns"><a href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener" aria-label="네이버 플레이스">N</a><a href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener" aria-label="카카오맵">K</a><a href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener" aria-label="블로그 후기">B</a><a href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%B2%AD%EC%9A%B0/" target="_blank" rel="noopener" aria-label="인스타그램">IG</a></div>
   </div>
   <p class="credit">© Cheongwoo, Haeundae Busan. <span data-i="credit">메뉴·가격·영업시간은 네이버·카카오맵 등록 정보 기준(2026.12)이며 매장 사정에 따라 변경될 수 있습니다.</span></p>
 </footer>
@@ -515,6 +548,8 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 
 <script>
 {
+  /* 공식 인스타그램 계정이 생기면 아이디만 넣으세요 (예: 'cheongwoo_haeundae') */
+  const INSTAGRAM='';
   /* ---------- data ---------- */
   const MENU = [
     {id:'course',ko:'코스',en:'Courses',ja:'コース',items:[
@@ -597,7 +632,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   ];
 
   const T={
-    en:{n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
+    en:{n7:'Reviews',naverP:'NAVER Place ↗',onH:'Stories from our guests',onB:'See Cheongwoo today through visitor reviews on NAVER Place and Kakao Map, blog posts and Instagram photos.',l1:'NAVER Place',l1s:'Hours · menu · booking · directions',l2:'NAVER visitor reviews',l2s:'Receipt-verified reviews and photos',l3:'Blog reviews',l3s:'Posts about the set meal and sashimi',l4:'Kakao Map reviews',l4s:'Ratings and reviews',l5s:'Guests’ photos on Instagram',tag:'When you post, tag',n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
       h1:'Upstairs in a Haeundae alley, past the noren —<br><em>thick-cut sashimi</em> and a glass.',
       hero:'The owner-chef cuts the day’s fish generously; set meals arrive one plate at a time. A quiet late night in Haeundae.',
       hours:'Mon–Sat 17:30 – 23:40',hfSig:'Assorted sashimi for 2 · 70,000',hfAcc:'11 min walk, Haeundae Stn exit 7',
@@ -619,7 +654,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       pin:'Alley north of Haeundae Beach, 2nd floor. Look for the noren and lantern.',r1:'From Haeundae Stn exit 7',r1s:'About 690 m from exit 7 — an 11-minute walk.',
       r2:'From Haeundae Beach',r2s:'A few steps inland from the beach — perfect after a seaside walk.',r3:'By car',r3s:'Parking in front of the building. Call ahead on weekend evenings.',
       top:'Top ↑',credit:'Menu, prices and hours per Kakao Map listing (Dec 2026); subject to change.',fabMenu:'Menu'},
-    ja:{n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
+    ja:{n7:'口コミ',naverP:'NAVERプレイス ↗',onH:'お客様の声',onB:'NAVERプレイスやカカオマップの口コミ、ブログ、Instagramの写真で今の靑雨をご覧ください。',l1:'NAVERプレイス',l1s:'営業情報 · メニュー · 予約 · ルート',l2:'NAVER 来店レビュー',l2s:'レシート認証の口コミと写真',l3:'ブログの口コミ',l3s:'定食・刺身の来店記',l4:'カカオマップの口コミ',l4s:'評価と口コミ',l5s:'Instagramに投稿された写真',tag:'投稿の際はぜひ',n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
       h1:'海雲台の路地の二階、暖簾の向こうで<br><em>厚切りの刺身</em>と一杯を。',
       hero:'店主がその日の魚を大きく切り、定食は一皿ずつ順にお出しします。静かに語らえる海雲台の夜。',
       hours:'月–土 17:30 – 23:40',hfSig:'刺身盛り合わせ 2人前 70,000',hfAcc:'海雲台駅7番出口 徒歩11分',
@@ -643,6 +678,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       top:'トップへ ↑',credit:'メニュー・価格・営業時間はカカオマップ掲載情報（2026年12月）に基づき、変更になる場合があります。',fabMenu:'お品書き'}
   };
 
+  if(typeof INSTAGRAM!=='undefined'&&INSTAGRAM){document.querySelectorAll('a[href*="instagram.com/explore"]').forEach(a=>a.href='https://www.instagram.com/'+INSTAGRAM+'/');const n=document.getElementById('igName');if(n)n.textContent='@'+INSTAGRAM;}
   let lang='ko';
   const fmt=n=>typeof n==='number'?n.toLocaleString('ko-KR'):n;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
