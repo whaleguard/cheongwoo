@@ -381,21 +381,8 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       <div><b>17:30</b><span data-i="k1">월–토 오픈 · 일요일 휴무</span></div>
       <div><b data-i="k2b">콜키지 무료</b><span data-i="k2">좋아하는 술을 가져오세요</span></div>
       <div><b data-i="k3b">단체석</b><span data-i="k3">바 테이블 · 단체 가능</span></div>
-      <div><b data-i="k4b">2층 정원</b><span data-i="k4">통창 옆 테라스 정원</span></div>
+      <div><b data-i="k4b">주차</b><span data-i="k4">건물 앞 주차 가능</span></div>
     </div>
-  </div>
-</section>
-
-<section class="garden" id="garden" aria-labelledby="gardenH">
-  <div class="garden-grid">
-    <figure class="gd1 rv"><img src="img/real-garden-path.webp" alt="통창 옆 정원 산책로" loading="lazy"><span class="rbadge">REAL</span></figure>
-    <div class="gd-copy rv">
-      <p class="label">2F Garden</p>
-      <h2 class="h2" id="gardenH" data-i="gaH">골목 2층,<br>통창 너머의 작은 정원</h2>
-      <p class="body" data-i="gaB">계단을 올라서면 통유리창을 따라 이어지는 초록 정원과 소나무가 맞이합니다. 해운대 한복판에서 잠시 숨을 고르는, 청우만의 2층 풍경입니다.</p>
-    </div>
-    <figure class="gd2 rv"><img src="img/real-garden.webp" alt="소나무가 있는 2층 정원" loading="lazy"><span class="rbadge">REAL</span></figure>
-    <figure class="gd3 rv"><img src="img/real-sashimi.webp" alt="청우의 모둠사시미" loading="lazy"><span class="rbadge">REAL</span></figure>
   </div>
 </section>
 
@@ -429,9 +416,9 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <article class="dish"><div class="ph"><img src="img/ai-sushi.webp" alt="모둠초밥" loading="lazy"></div>
       <div class="dish-meta"><h3 data-i="d2">청우 모둠초밥 (12pc)</h3><span class="price">35,000</span></div>
       <p data-i="d2p">셰프가 한 점씩 쥐어 내는 열두 점의 초밥.</p></article>
-    <article class="dish"><div class="ph"><img src="img/real-tataki.webp" alt="혼마구로타다끼" loading="lazy"></div>
+    <article class="dish"><div class="ph"><img src="img/ai-hero.webp" alt="혼마구로타다끼" loading="lazy" style="object-position:70% 50%"></div>
       <div class="dish-meta"><h3 data-i="d3">혼마구로타다끼</h3><span class="price">40,000</span></div>
-      <p data-i="d3p">겉만 살짝 익힌 참다랑어. 정갈한 기본 찬과 함께 나옵니다.</p></article>
+      <p data-i="d3p">겉만 살짝 익힌 참다랑어 타다끼.</p></article>
     <article class="dish"><div class="ph"><img src="img/ai-samchi.webp" alt="생선구이" loading="lazy"></div>
       <div class="dish-meta"><h3 data-i="d4">메로된장구이</h3><span class="price">28,000</span></div>
       <p data-i="d4p">된장에 재워 구운 메로. 도미머리소금구이(25,000)도 함께 사랑받습니다.</p></article>
@@ -466,7 +453,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <div class="filters" id="filters"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note-ai" id="galNote" data-i="gN">* REAL 표시는 매장에서 직접 등록한 실제 사진이며, 나머지는 분위기 표현용 이미지입니다.</p>
+  <p class="note-ai" id="galNote" data-i="gN">* 메뉴판은 매장 등록본(2024.11)이며, 그 외 사진은 분위기 표현용 이미지입니다. 최신 매장 사진으로 교체 예정입니다.</p>
 </section>
 
 <section class="reserve" id="reserve" aria-labelledby="resH">
@@ -594,22 +581,19 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   ];
   /* gallery: real photos are added here as img/real-*.jpg (src, category, caption, real:true) */
   const GALLERY = [
-    {src:'img/real-garden-path.webp',c:'space',t:'2층 정원 테라스 산책로',real:true},
-    {src:'img/real-sashimi.webp',c:'food',t:'모둠사시미',real:true},
-    {src:'img/real-window.webp',c:'space',t:'통창과 정원',real:true},
-    {src:'img/real-tataki.webp',c:'food',t:'타다끼와 기본 찬',real:true},
-    {src:'img/real-garden.webp',c:'space',t:'소나무 정원',real:true},
-    {src:'img/real-interior.webp',c:'space',t:'창가 자리',real:true},
-    {src:'img/real-board.webp',c:'menu',t:'오늘의 추천 메뉴판',real:true},
-    {src:'img/menu-1.webp',c:'menu',t:'메뉴판 · 코스·사시미·초밥·전채',real:true},
-    {src:'img/menu-2.webp',c:'menu',t:'메뉴판 · 일품·튀김·구이·국물',real:true},
-    {src:'img/menu-3.webp',c:'menu',t:'메뉴판 · 주류',real:true},
+    {src:'img/menu-1.webp',c:'menu',t:'메뉴판 (2024.11) · 코스·사시미·초밥·전채',real:true},
+    {src:'img/menu-2.webp',c:'menu',t:'메뉴판 (2024.11) · 일품·튀김·구이·국물',real:true},
+    {src:'img/menu-3.webp',c:'menu',t:'메뉴판 (2024.11) · 주류',real:true},
     {src:'img/ai-hero.webp',c:'food',t:'모둠사시미 (이미지)'},
     {src:'img/ai-counter.webp',c:'space',t:'카운터 (이미지)'},
     {src:'img/ai-sushi.webp',c:'food',t:'초밥 (이미지)'},
     {src:'img/ai-tomato.webp',c:'food',t:'토마토 절임 (이미지)'},
     {src:'img/ai-samchi.webp',c:'food',t:'생선구이 (이미지)'},
-    {src:'img/ai-sea.webp',c:'space',t:'해운대의 밤 (이미지)'}
+    {src:'img/ai-sea.webp',c:'space',t:'해운대의 밤 (이미지)'},
+    {src:'img/ai-entrance.webp',c:'space',t:'노렌과 등불 (이미지)'},
+    {src:'img/ai-sashimi.webp',c:'food',t:'모둠사시미 (이미지)'},
+    {src:'img/ai-sake.webp',c:'space',t:'술잔 (이미지)'},
+    {src:'img/ai-chef.webp',c:'food',t:'셰프의 손 (이미지)'}
   ];
 
   const T={
@@ -619,15 +603,15 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       hours:'Mon–Sat 17:30 – 23:40',hfSig:'Assorted sashimi for 2 · 70,000',hfAcc:'11 min walk, Haeundae Stn exit 7',
       inH:'A quiet room for<br>generous sashimi',inQ:'Fish cut thick enough to taste. Set meals, unhurried, one plate at a time.',
       inB:'Cheongwoo is a Japanese-style izakaya where the owner-chef cooks and greets every guest. From chilled sashimi to warm abalone and grilled fish, crisp tempura and a final rice course — dinner flows as one story.',
-      k1:'Mon–Sat · closed Sundays',k2b:'Free corkage',k2:'Bring a bottle you love',k3b:'Group seating',k3:'Bar table · groups welcome',k4b:'2F garden',k4:'Glass-walled terrace garden',
+      k1:'Mon–Sat · closed Sundays',k2b:'Free corkage',k2:'Bring a bottle you love',k3b:'Group seating',k3:'Bar table · groups welcome',k4b:'Parking',k4:'In front of the building',
       gaH:'Upstairs in the alley,<br>a small garden behind glass',gaB:'Climb the stairs to a green garden and pines running along floor-to-ceiling windows — a quiet second-floor view in the middle of Haeundae.',
       cH:'Not one tray —<br>a course, plate by plate',cB:'First visit? Try the Cheongwoo set. Omakase and a sushi course are also available.',
       c1:'Omakase',c1p:'The chef’s choice with the day’s best ingredients.',c2:'Cheongwoo set',c2p:'Otoshi, sashimi, sushi, grilled, fried and soup, in order.',c3:'Sushi course',c3p:'Nigiri one piece at a time — sushi counter only.',won:'KRW',best:'Pick',
       f1:'Otoshi',f2:'Sashimi',f3:'Sushi',f4:'Grilled',f5:'Fried',f6:'Soup',flowN:'* Example flow; it changes with the day’s ingredients.',
-      sH:'Signature plates',d1:'Assorted sashimi (2)',d1p:'Thick-cut, varied fish. For 3: 95,000 · for 4: 130,000',d2:'Assorted sushi (12 pc)',d2p:'Twelve pieces, shaped by the chef.',d3:'Seared bluefin tuna',d3p:'Lightly seared bluefin, served with house side dishes.',d4:'Miso-grilled mero',d4p:'Also loved: salt-grilled sea bream head (25,000).',ask:'Ask',
+      sH:'Signature plates',d1:'Assorted sashimi (2)',d1p:'Thick-cut, varied fish. For 3: 95,000 · for 4: 130,000',d2:'Assorted sushi (12 pc)',d2p:'Twelve pieces, shaped by the chef.',d3:'Seared bluefin tuna',d3p:'Lightly seared bluefin tuna.',d4:'Miso-grilled mero',d4p:'Also loved: salt-grilled sea bream head (25,000).',ask:'Ask',
       oH:'Full menu',oB:'From sashimi to konowata, grill, tempura and hot dishes. Menu and prices may change.',oF1:'KRW · per the restaurant’s menu board',oF2:'Ask the chef about allergies or ingredients.',
       skH:'A glass for<br>every slice',skB:'From premium Korean soju (Hwayo, Ilpoom Jinro) to Japanese shochu (Hyakunen no Kodoku, Manzen), Yebisu on draft and Suntory highballs. Ask the chef for a pairing.',ckB:'Free corkage',ck:'Bring your favourite bottle — Cheongwoo charges no corkage.',
-      gH:'Nights at Cheongwoo',gN:'* REAL marks the restaurant’s own photos; others are mood visuals.',
+      gH:'Nights at Cheongwoo',gN:'* Menu boards are the restaurant’s own (Nov 2024); other images are mood visuals, to be replaced with current photos.',
       rH:'Your seat tonight',rB:'Counter and group tables can be booked. For omakase or groups, please book a day ahead.',kakao:'View on Kakao Map ↗',
       b1:'Mon–Sat 17:30 – 23:40',b2:'Free corkage',b3:'Group seating',b4:'Parking in front',
       vH:'Find us',addr:'2F, 8-12 Haeundaehaebyeon-ro 209beon-gil, Haeundae-gu, Busan',vHours:'Mon–Sat 17:30 – 23:40<small>Closed Sundays · call to confirm public holidays</small>',
@@ -641,15 +625,15 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       hours:'月–土 17:30 – 23:40',hfSig:'刺身盛り合わせ 2人前 70,000',hfAcc:'海雲台駅7番出口 徒歩11分',
       inH:'静かな空間で味わう<br>大ぶりの刺身',inQ:'魚は歯ごたえが生きる厚さに。定食は急がず、一皿ずつ。',
       inB:'靑雨は店主が自ら料理し、お客様を迎える日本式の居酒屋です。冷たい刺身から温かい鮑と焼き魚、揚げ物、締めの食事まで、一つの流れのように続きます。',
-      k1:'月–土営業 · 日曜定休',k2b:'持込料無料',k2:'お好きなお酒をどうぞ',k3b:'団体席',k3:'バーテーブル · 団体可',k4b:'2階の庭',k4:'ガラス窓沿いのテラス庭園',
+      k1:'月–土営業 · 日曜定休',k2b:'持込料無料',k2:'お好きなお酒をどうぞ',k3b:'団体席',k3:'バーテーブル · 団体可',k4b:'駐車',k4:'建物前に駐車可',
       gaH:'路地の二階、<br>ガラス越しの小さな庭',gaB:'階段を上がると、ガラス窓に沿って緑の庭と松が迎えます。海雲台の真ん中で一息つける、靑雨だけの二階の景色。',
       cH:'一度に並べず、<br>一皿ずつ続くコース',cB:'初めての方には靑雨定食がおすすめ。おまかせ、寿司コースもございます。',
       c1:'おまかせ',c1p:'その日最良の素材で店主が組み立てるコース。',c2:'靑雨定食',c2p:'刺身・鮑・寿司・焼き魚・揚げ物・食事が順に続く看板コース。',c3:'寿司コース',c3p:'一貫ずつ握る寿司中心のコース。',won:'ウォン',best:'おすすめ',
       f1:'お通し',f2:'刺身',f3:'寿司',f4:'焼物',f5:'揚物',f6:'汁物',flowN:'※構成例です。その日の仕入れにより変わります。',
-      sH:'靑雨の看板料理',d1:'刺身盛り合わせ（2人前）',d1p:'厚切りの多彩な魚。3人前95,000・4人前130,000',d2:'靑雨 寿司盛り合わせ（12貫）',d2p:'店主が一貫ずつ握る十二貫。',d3:'本鮪のたたき',d3p:'表面だけ炙った本鮪。小鉢とともに。',d4:'メロの味噌焼き',d4p:'鯛かぶと塩焼き（25,000）も人気です。',ask:'要問合せ',
+      sH:'靑雨の看板料理',d1:'刺身盛り合わせ（2人前）',d1p:'厚切りの多彩な魚。3人前95,000・4人前130,000',d2:'靑雨 寿司盛り合わせ（12貫）',d2p:'店主が一貫ずつ握る十二貫。',d3:'本鮪のたたき',d3p:'表面だけ炙った本鮪のたたき。',d4:'メロの味噌焼き',d4p:'鯛かぶと塩焼き（25,000）も人気です。',ask:'要問合せ',
       oH:'お品書き',oB:'刺身からこのわた、焼物、揚物、温かい料理まで。内容と価格は変更になる場合があります。',oF1:'単位：ウォン · 店内お品書き基準',oF2:'アレルギーや食材は店主へお気軽にどうぞ。',
       skH:'刺身ひと切れに<br>寄り添う一杯',skB:'華耀など韓国のプレミアム焼酎から、百年の孤独・萬膳など本格焼酎、ヱビス生、サントリーハイボールまで。',ckB:'持込料無料',ck:'大切なお酒をお持ちください。靑雨は持込料をいただきません。',
-      gH:'靑雨の夜',gN:'※REAL表示はお店の実際の写真、その他はイメージです。',
+      gH:'靑雨の夜',gN:'※お品書きは店舗登録版（2024年11月）、その他はイメージ写真です。',
       rH:'今宵、靑雨のお席を',rB:'カウンター・団体席ともご予約いただけます。おまかせ・団体は前日までのご予約をおすすめします。',kakao:'カカオマップで見る ↗',
       b1:'月–土 17:30 – 23:40',b2:'持込料無料',b3:'団体席',b4:'建物前に駐車可',
       vH:'アクセス',addr:'釜山広域市 海雲台区 海雲台海辺路209番ギル 8-12 2階',vHours:'月–土 17:30 – 23:40<small>日曜定休 · 祝日はお電話でご確認ください</small>',
@@ -676,7 +660,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   const FL={ko:{all:'전체',real:'실제 매장',food:'음식',space:'공간',menu:'메뉴판'},en:{all:'All',real:'Real photos',food:'Food',space:'Space',menu:'Menu boards'},ja:{all:'すべて',real:'店舗写真',food:'料理',space:'空間',menu:'お品書き'}};
   let curF='all';
   const hasReal=GALLERY.some(g=>g.real);
-  const renderFilters=()=>{const keys=['all',...(hasReal?['real']:[]),'food','space','menu'];
+  const renderFilters=()=>{const keys=['all','food','space','menu'];
     filters.innerHTML=keys.map(k=>`<button type="button" aria-pressed="${k===curF}" data-f="${k}">${FL[lang][k]}</button>`).join('')};
   grid.innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" data-i="${i}" data-c="${g.c}" data-real="${!!g.real}"><img src="${esc(g.src)}" alt="${esc(g.t)}" loading="lazy"><figcaption>${esc(g.t)}</figcaption>${g.real?'<span class="rbadge">REAL</span>':''}</figure>`).join('');
   const applyF=()=>grid.querySelectorAll('figure').forEach(f=>{f.hidden=!(curF==='all'||(curF==='real'?f.dataset.real==='true':f.dataset.c===curF))});
