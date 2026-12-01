@@ -124,6 +124,18 @@ section{position:relative}
 .keys b{display:block;font:400 22px/1.2 var(--serif);color:var(--paper)}
 .keys span{display:block;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
 
+/* real garden */
+.garden{padding:clamp(80px,10vw,150px) var(--pad);border-top:1px solid var(--line)}
+.garden-grid{display:grid;grid-template-columns:4fr 5fr 3fr;grid-template-rows:auto auto;gap:clamp(14px,2vw,28px);align-items:end}
+.garden figure{position:relative;overflow:hidden;background:var(--char2)}
+.garden figure img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.garden figure:hover img{transform:scale(1.04)}
+.gd1{grid-row:1/3;aspect-ratio:9/14}
+.gd-copy{grid-column:2/4;align-self:start;padding-bottom:20px}
+.gd2{aspect-ratio:16/10}
+.gd3{aspect-ratio:3/4}
+@media (max-width:760px){.garden-grid{grid-template-columns:1fr 1fr}.gd-copy{grid-column:1/-1;grid-row:1}.gd1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/5}.gd2{grid-column:1/-1}.gd3{grid-column:1/-1;aspect-ratio:4/3}}
+
 /* course flow */
 .course{padding:clamp(90px,11vw,160px) var(--pad);background:var(--char);border-block:1px solid var(--line)}
 .course-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
@@ -172,6 +184,7 @@ section{position:relative}
 .mi .price{font-size:18px}
 .mi p{grid-column:1/-1;color:var(--muted);font-size:13px;word-break:keep-all}
 .mi .tag{display:inline-block;font:500 10px/1 var(--serif);color:#f3dccf;background:var(--seal);padding:4px 6px;margin-left:8px;vertical-align:3px;letter-spacing:.06em}
+.linkbtn{color:var(--amber);text-decoration:underline;text-underline-offset:4px;padding:0}
 .oshi-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:34px;color:var(--dim);font-size:13px}
 
 /* sake */
@@ -198,6 +211,7 @@ section{position:relative}
 .grid figcaption{position:absolute;inset:auto 0 0;padding:28px 16px 14px;background:linear-gradient(0deg,rgba(12,11,10,.85),transparent);font-size:13px;opacity:0;transition:opacity .4s}
 .grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1}
 .grid figure[hidden]{display:none}
+.rbadge{position:absolute;top:10px;left:10px;font:500 10px/1 var(--latin);letter-spacing:.2em;background:var(--seal);color:#f3dccf;padding:5px 7px}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(8,7,6,.96);display:grid;place-items:center;padding:60px 20px;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.open{opacity:1;pointer-events:auto}
 .lb img{max-width:min(1200px,92vw);max-height:80vh;width:auto;height:auto;object-fit:contain}
@@ -310,7 +324,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   <a class="brand" href="#top" aria-label="청우 홈"><b>青雨</b><span>CHEONGWOO</span></a>
   <nav class="nav" aria-label="주 메뉴">
     <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-    <a href="#sake" data-i="n4">사케</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
+    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
   </nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language">
@@ -322,7 +336,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 </header>
 <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
   <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-  <a href="#sake" data-i="n4">사케</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
+  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#visit" data-i="n6">오시는 길</a>
   <a class="tel" href="tel:0517433448">☎ 051-743-3448</a>
 </nav>
 
@@ -367,8 +381,21 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       <div><b>17:30</b><span data-i="k1">월–토 오픈 · 일요일 휴무</span></div>
       <div><b data-i="k2b">콜키지 무료</b><span data-i="k2">좋아하는 술을 가져오세요</span></div>
       <div><b data-i="k3b">단체석</b><span data-i="k3">바 테이블 · 단체 가능</span></div>
-      <div><b data-i="k4b">주차</b><span data-i="k4">건물 앞 주차 가능</span></div>
+      <div><b data-i="k4b">2층 정원</b><span data-i="k4">통창 옆 테라스 정원</span></div>
     </div>
+  </div>
+</section>
+
+<section class="garden" id="garden" aria-labelledby="gardenH">
+  <div class="garden-grid">
+    <figure class="gd1 rv"><img src="img/real-garden-path.webp" alt="통창 옆 정원 산책로" loading="lazy"><span class="rbadge">REAL</span></figure>
+    <div class="gd-copy rv">
+      <p class="label">2F Garden</p>
+      <h2 class="h2" id="gardenH" data-i="gaH">골목 2층,<br>통창 너머의 작은 정원</h2>
+      <p class="body" data-i="gaB">계단을 올라서면 통유리창을 따라 이어지는 초록 정원과 소나무가 맞이합니다. 해운대 한복판에서 잠시 숨을 고르는, 청우만의 2층 풍경입니다.</p>
+    </div>
+    <figure class="gd2 rv"><img src="img/real-garden.webp" alt="소나무가 있는 2층 정원" loading="lazy"><span class="rbadge">REAL</span></figure>
+    <figure class="gd3 rv"><img src="img/real-sashimi.webp" alt="청우의 모둠사시미" loading="lazy"><span class="rbadge">REAL</span></figure>
   </div>
 </section>
 
@@ -379,14 +406,14 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   </div>
   <div class="course-cards">
     <article class="cc rv"><p class="k">Omakase</p><h3 data-i="c1">오마카세</h3><p class="p">100,000<small data-i="won">원</small></p><p data-i="c1p">그날 가장 좋은 재료로 셰프가 구성하는 맡김 코스.</p></article>
-    <article class="cc feat rv"><span class="badge" data-i="best">추천</span><p class="k">Cheongwoo Set</p><h3 data-i="c2">청우정식</h3><p class="p">70,000<small data-i="won">원</small></p><p data-i="c2p">가벼운 시작부터 사시미·전복·초밥·생선구이·튀김·식사까지 차례로 이어지는 청우의 대표 구성.</p></article>
-    <article class="cc rv"><p class="k">Sushi Course</p><h3 data-i="c3">초밥코스</h3><p class="p">60,000<small data-i="won">원</small></p><p data-i="c3p">셰프가 한 점씩 쥐어 내는 스시 중심의 코스.</p></article>
+    <article class="cc feat rv"><span class="badge" data-i="best">추천</span><p class="k">Cheongwoo Set</p><h3 data-i="c2">청우정식</h3><p class="p">70,000<small data-i="won">원</small></p><p data-i="c2p">오토시 · 생선회 · 초밥 · 구이 · 튀김 · 국물이 차례로 이어지는 청우의 대표 구성.</p></article>
+    <article class="cc rv"><p class="k">Sushi Course</p><h3 data-i="c3">초밥코스</h3><p class="p">60,000<small data-i="won">원</small></p><p data-i="c3p">셰프가 한 점씩 쥐어 내는 스시 코스. 스시 카운터에서만 주문 가능합니다.</p></article>
   </div>
   <div class="rv">
     <div class="flow" aria-label="청우정식 흐름">
-      <span data-i="f1">가벼운 시작</span><span data-i="f2">사시미</span><span data-i="f3">전복</span><span data-i="f4">초밥</span><span data-i="f5">생선구이</span><span data-i="f6">튀김</span><span data-i="f7">마지막 식사</span>
+      <span data-i="f1">오토시</span><span data-i="f2">생선회</span><span data-i="f3">초밥</span><span data-i="f4">구이</span><span data-i="f5">튀김</span><span data-i="f6">국물</span>
     </div>
-    <p class="flow-note" data-i="flowN">* 청우정식 구성 예시이며, 그날의 재료에 따라 달라집니다.</p>
+    <p class="flow-note" data-i="flowN">* 매장 메뉴판 기준 청우정식 구성이며, 그날의 재료에 따라 내용이 달라집니다.</p>
   </div>
 </section>
 
@@ -402,9 +429,9 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <article class="dish"><div class="ph"><img src="img/ai-sushi.webp" alt="모둠초밥" loading="lazy"></div>
       <div class="dish-meta"><h3 data-i="d2">청우 모둠초밥 (12pc)</h3><span class="price">35,000</span></div>
       <p data-i="d2p">셰프가 한 점씩 쥐어 내는 열두 점의 초밥.</p></article>
-    <article class="dish"><div class="ph"><img src="img/ai-tomato.webp" alt="토마토 절임" loading="lazy"></div>
-      <div class="dish-meta"><h3 data-i="d3">토마토 절임</h3><span class="price" data-i="ask">문의</span></div>
-      <p data-i="d3p">다시 맛이 밴 차가운 토마토. 단골들이 먼저 찾는 작은 안주.</p></article>
+    <article class="dish"><div class="ph"><img src="img/real-tataki.webp" alt="혼마구로타다끼" loading="lazy"></div>
+      <div class="dish-meta"><h3 data-i="d3">혼마구로타다끼</h3><span class="price">40,000</span></div>
+      <p data-i="d3p">겉만 살짝 익힌 참다랑어. 정갈한 기본 찬과 함께 나옵니다.</p></article>
     <article class="dish"><div class="ph"><img src="img/ai-samchi.webp" alt="생선구이" loading="lazy"></div>
       <div class="dish-meta"><h3 data-i="d4">메로된장구이</h3><span class="price">28,000</span></div>
       <p data-i="d4p">된장에 재워 구운 메로. 도미머리소금구이(25,000)도 함께 사랑받습니다.</p></article>
@@ -420,15 +447,15 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   </div>
   <div class="cats rv" role="tablist" id="cats"></div>
   <div class="board" id="board" role="tabpanel"></div>
-  <div class="oshi-foot"><span data-i="oF1">단위: 원 · 부가세 포함 · 2026.12 기준</span><span data-i="oF2">알레르기·재료 문의는 셰프에게 편하게 말씀해 주세요.</span></div>
+  <div class="oshi-foot"><span data-i="oF1">단위: 원 · 매장 메뉴판 기준 · <button type="button" class="linkbtn" id="boardBtn">메뉴판 원본 보기</button></span><span data-i="oF2">알레르기·재료 문의는 셰프에게 편하게 말씀해 주세요.</span></div>
 </section>
 
 <section class="sake" id="sake" aria-labelledby="sakeH">
-  <div class="bg"><img src="img/ai-sake.webp" alt="도쿠리와 사케 잔" loading="lazy"></div>
+  <div class="bg"><img src="img/ai-sake.webp" alt="술잔과 술병" loading="lazy"></div>
   <div class="sake-card rv">
-    <p class="label">Sake &amp; Corkage</p>
+    <p class="label">Drinks &amp; Corkage</p>
     <h2 class="h2" id="sakeH" data-i="skH">사시미 한 점에<br>어울리는 한 잔</h2>
-    <p class="body" data-i="skB">도톰한 사시미와 깔끔한 사케의 조합. 구이와 튀김에 맞는 술은 셰프에게 편하게 물어보세요.</p>
+    <p class="body" data-i="skB">화요·일품진로 같은 프리미엄 소주부터 백년의 고독·만쟁 등 일본 소주, 에비스 생맥주와 산토리 하이볼까지. 사시미와 구이에 맞는 한 잔을 셰프에게 물어보세요.</p>
     <div class="corkage"><b data-i="ckB">콜키지 무료</b><span data-i="ck">아끼는 술이 있다면 가져오세요. 청우는 콜키지를 받지 않습니다.</span></div>
   </div>
 </section>
@@ -439,7 +466,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
     <div class="filters" id="filters"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note-ai" id="galNote" data-i="gN">* 일부 사진은 분위기 표현용 이미지이며, 실제 매장 사진으로 순차 교체됩니다.</p>
+  <p class="note-ai" id="galNote" data-i="gN">* REAL 표시는 매장에서 직접 등록한 실제 사진이며, 나머지는 분위기 표현용 이미지입니다.</p>
 </section>
 
 <section class="reserve" id="reserve" aria-labelledby="resH">
@@ -504,70 +531,103 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   /* ---------- data ---------- */
   const MENU = [
     {id:'course',ko:'코스',en:'Courses',ja:'コース',items:[
-      ['오마카세','Omakase',100000,'그날의 재료로 셰프가 구성하는 맡김 코스','best'],
-      ['청우정식','Cheongwoo set',70000,'사시미·전복·초밥·생선구이·튀김·식사가 차례로 이어지는 대표 구성','best'],
-      ['초밥코스','Sushi course',60000,'스시 중심의 코스']]},
-    {id:'sashimi',ko:'사시미',en:'Sashimi',ja:'刺身',items:[
-      ['모둠사시미 (2인)','Assorted, for 2',70000,'도톰하게 썰어낸 여러 생선, 식감이 확실한 청우의 기본','best'],
-      ['모둠사시미 (3인)','Assorted, for 3',95000,''],
-      ['모둠사시미 (4인)','Assorted, for 4',130000,''],
-      ['도로사시미','Toro sashimi',60000,'참치 뱃살'],
-      ['명란 광어회','Flounder with mentaiko',40000,''],
-      ['혼마구로타다끼','Bluefin tuna tataki',40000,'겉만 살짝 익힌 참다랑어'],
-      ['시메사바','Shime saba',25000,'초절임 고등어']]},
-    {id:'sushi',ko:'초밥',en:'Sushi',ja:'寿司',items:[
+      ['오마카세','Omakase',100000,'셰프에게 맡기는 코스','best'],
+      ['청우정식','Cheongwoo set',70000,'오토시 · 생선회 · 초밥 · 구이 · 튀김 · 국물','best'],
+      ['초밥코스','Sushi course',60000,'스시 카운터에서만 주문 가능']]},
+    {id:'sashimi',ko:'사시미·초밥',en:'Sashimi & sushi',ja:'刺身・寿司',items:[
+      ['모둠사시미 2인','Assorted sashimi, for 2',70000,'','best'],
+      ['모둠사시미 3인','Assorted sashimi, for 3',95000,''],
+      ['모둠사시미 4인','Assorted sashimi, for 4',130000,''],
+      ['도로사시미','Toro sashimi',60000,''],
       ['청우 모둠초밥 (12pc)','Assorted sushi, 12 pc',35000,''],
-      ['후토마키','Futomaki',30000,'굵게 만 김초밥']]},
-    {id:'gono',ko:'고노와다',en:'Konowata',ja:'このわた',items:[
+      ['후토마키','Futomaki',30000,'']]},
+    {id:'starter',ko:'전채',en:'Starters',ja:'前菜',items:[
+      ['우니 (성게알)','Sea urchin roe',30000,''],
       ['도미 고노와다','Sea bream with konowata',40000,''],
-      ['광어 고노와다','Flounder with konowata',40000,''],
-      ['고노와다','Konowata',10000,'해삼 내장 젓갈']]},
-    {id:'grill',ko:'구이·요리',en:'Grill & dishes',ja:'焼物・料理',items:[
-      ['제철 생선구이','Seasonal grilled fish','28,000–50,000','그날 들어온 제철 생선, 크기에 따라 가격 변동'],
-      ['메로된장구이','Miso-grilled mero',28000,''],
-      ['도미머리소금구이','Salt-grilled sea bream head',25000,''],
-      ['해물버터야끼','Seafood butter-yaki',40000,''],
-      ['규타다끼','Beef tataki',45000,''],
-      ['바다장어 계란말이','Conger eel omelette',30000,''],
-      ['차돌숙주볶음','Brisket & bean sprouts',28000,''],
-      ['브라타치즈 샐러드','Burrata salad',28000,'']]},
+      ['광어 고노와다','Flatfish with konowata',40000,''],
+      ['명란 광어회','Flatfish sashimi with pollock roe',40000,''],
+      ['브라타치즈 샐러드','Burrata cheese salad',28000,''],
+      ['시메사바','Shime saba (cured mackerel)',25000,''],
+      ['고노와다','Konowata (sea cucumber intestine)',10000,'']]},
+    {id:'dish',ko:'일품요리',en:'Dishes',ja:'一品料理',items:[
+      ['혼마구로타다끼','Seared bluefin tuna',40000,''],
+      ['해물버터야끼','Butter-grilled seafood',40000,''],
+      ['규타다끼','Seared beef',45000,''],
+      ['바다장어 계란말이','Sea eel egg roll',30000,''],
+      ['차돌숙주볶음','Stir-fried brisket with bean sprouts',28000,''],
+      ['에이히레 (가오리포)','Dried stingray fin',20000,''],
+      ['아귀간 (계절)','Monkfish liver · seasonal',20000,'']]},
     {id:'fry',ko:'튀김',en:'Fried',ja:'揚物',items:[
-      ['아나고 텐푸라','Anago tempura',30000,'붕장어 튀김'],
-      ['도리가라아게','Chicken karaage',22000,''],
-      ['이까게소가라아게','Squid leg karaage',22000,''],
-      ['대하튀김 (5미)','Prawn tempura, 5 pc',22000,'']]},
-    {id:'soup',ko:'탕',en:'Hot pot',ja:'鍋',items:[
-      ['나가사키 짬뽕탕','Nagasaki champon',30000,'']]}
+      ['아나고 텐푸라','Anago tempura',30000,''],
+      ['도리가라아게','Karaage chicken',22000,''],
+      ['이까게소가라아게','Squid karaage',22000,''],
+      ['대하튀김 (5미)','Deep-fried prawns, 5 pc',22000,''],
+      ['굴튀김 (계절)','Deep-fried oysters · seasonal',22000,'']]},
+    {id:'grill',ko:'구이',en:'Grilled',ja:'焼物',items:[
+      ['삼치구이 (계절)','Grilled Spanish mackerel · seasonal',28000,''],
+      ['메로된장구이','Miso-marinated black cod',28000,''],
+      ['도미머리소금구이','Salt-grilled sea bream head',25000,''],
+      ['오늘의 구이','Today’s grilled dish','시가','']]},
+    {id:'soup',ko:'국물',en:'Soups',ja:'汁物',items:[
+      ['오늘의 국물','Today’s soup','시가',''],
+      ['나가사키 짬뽕탕 (매운맛)','Nagasaki-style soup, spicy',32000,''],
+      ['나가사키 짬뽕탕','Nagasaki-style soup',30000,''],
+      ['간사이오뎅탕','Kansai-style fish cake soup',30000,''],
+      ['면사리','Extra noodles',2000,'']]},
+    {id:'drink',ko:'주류',en:'Drinks',ja:'お酒',items:[
+      ['화요53 (500ml)','Hwayo 53',110000,'프리미엄 소주'],
+      ['화요41 (375ml)','Hwayo 41',55000,'프리미엄 소주'],
+      ['화요25 (375ml)','Hwayo 25',35000,'프리미엄 소주'],
+      ['일품진로 (375ml, OAK)','Ilpoom Jinro',35000,'프리미엄 소주'],
+      ['오크젠 (500ml)','Oak Zen',35000,'프리미엄 소주'],
+      ['숙성증류주 혼 (375ml)','Aged spirit "Hon"',35000,'프리미엄 소주'],
+      ['백년의 고독 (보리)','Hyakunen no Kodoku · barley',300000,'일본 소주'],
+      ['만쟁 (고구마)','Manzen · sweet potato',150000,'일본 소주'],
+      ['아카루이노우손 (고구마)','Akarui Nouson · sweet potato',90000,'일본 소주'],
+      ['킨타로 (볶은 보리)','Kintaro · roasted barley',70000,'일본 소주'],
+      ['에비스 생맥주','Yebisu draft',10000,''],
+      ['보해복분자','Bokbunja wine',18000,''],
+      ['하이볼 (산토리)','Suntory highball',10000,''],
+      ['감식초주','Persimmon vinegar drink',7000,''],
+      ['소주 · 맥주','Soju · beer',6000,''],
+      ['음료 (콜라 · 사이다 · 토닉 · 레몬 슬라이스)','Soft drinks',2000,'']]}
   ];
   /* gallery: real photos are added here as img/real-*.jpg (src, category, caption, real:true) */
   const GALLERY = [
-    {src:'img/ai-hero.webp',c:'food',t:'모둠사시미'},
-    {src:'img/ai-counter.webp',c:'space',t:'카운터석'},
-    {src:'img/ai-sushi.webp',c:'food',t:'초밥'},
-    {src:'img/ai-entrance.webp',c:'space',t:'노렌과 등불'},
-    {src:'img/ai-tomato.webp',c:'food',t:'토마토 절임'},
-    {src:'img/ai-sake.webp',c:'sake',t:'사케'},
-    {src:'img/ai-sashimi.webp',c:'food',t:'모둠사시미'},
-    {src:'img/ai-samchi.webp',c:'food',t:'생선구이'},
-    {src:'img/ai-sea.webp',c:'space',t:'해운대의 밤'},
-    {src:'img/ai-chef.webp',c:'food',t:'셰프의 손'}
+    {src:'img/real-garden-path.webp',c:'space',t:'2층 정원 테라스 산책로',real:true},
+    {src:'img/real-sashimi.webp',c:'food',t:'모둠사시미',real:true},
+    {src:'img/real-window.webp',c:'space',t:'통창과 정원',real:true},
+    {src:'img/real-tataki.webp',c:'food',t:'타다끼와 기본 찬',real:true},
+    {src:'img/real-garden.webp',c:'space',t:'소나무 정원',real:true},
+    {src:'img/real-interior.webp',c:'space',t:'창가 자리',real:true},
+    {src:'img/real-board.webp',c:'menu',t:'오늘의 추천 메뉴판',real:true},
+    {src:'img/menu-1.webp',c:'menu',t:'메뉴판 · 코스·사시미·초밥·전채',real:true},
+    {src:'img/menu-2.webp',c:'menu',t:'메뉴판 · 일품·튀김·구이·국물',real:true},
+    {src:'img/menu-3.webp',c:'menu',t:'메뉴판 · 주류',real:true},
+    {src:'img/ai-hero.webp',c:'food',t:'모둠사시미 (이미지)'},
+    {src:'img/ai-counter.webp',c:'space',t:'카운터 (이미지)'},
+    {src:'img/ai-sushi.webp',c:'food',t:'초밥 (이미지)'},
+    {src:'img/ai-tomato.webp',c:'food',t:'토마토 절임 (이미지)'},
+    {src:'img/ai-samchi.webp',c:'food',t:'생선구이 (이미지)'},
+    {src:'img/ai-sea.webp',c:'space',t:'해운대의 밤 (이미지)'}
   ];
 
   const T={
-    en:{n1:'About',n2:'Courses',n3:'Full menu',n4:'Sake',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
+    en:{n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
       h1:'Upstairs in a Haeundae alley, past the noren —<br><em>thick-cut sashimi</em> and a glass.',
       hero:'The owner-chef cuts the day’s fish generously; set meals arrive one plate at a time. A quiet late night in Haeundae.',
       hours:'Mon–Sat 17:30 – 23:40',hfSig:'Assorted sashimi for 2 · 70,000',hfAcc:'11 min walk, Haeundae Stn exit 7',
       inH:'A quiet room for<br>generous sashimi',inQ:'Fish cut thick enough to taste. Set meals, unhurried, one plate at a time.',
       inB:'Cheongwoo is a Japanese-style izakaya where the owner-chef cooks and greets every guest. From chilled sashimi to warm abalone and grilled fish, crisp tempura and a final rice course — dinner flows as one story.',
-      k1:'Mon–Sat · closed Sundays',k2b:'Free corkage',k2:'Bring a bottle you love',k3b:'Group seating',k3:'Bar table · groups welcome',k4b:'Parking',k4:'In front of the building',
+      k1:'Mon–Sat · closed Sundays',k2b:'Free corkage',k2:'Bring a bottle you love',k3b:'Group seating',k3:'Bar table · groups welcome',k4b:'2F garden',k4:'Glass-walled terrace garden',
+      gaH:'Upstairs in the alley,<br>a small garden behind glass',gaB:'Climb the stairs to a green garden and pines running along floor-to-ceiling windows — a quiet second-floor view in the middle of Haeundae.',
       cH:'Not one tray —<br>a course, plate by plate',cB:'First visit? Try the Cheongwoo set. Omakase and a sushi course are also available.',
-      c1:'Omakase',c1p:'The chef’s choice with the day’s best ingredients.',c2:'Cheongwoo set',c2p:'Sashimi, abalone, sushi, grilled fish, tempura and rice, in order.',c3:'Sushi course',c3p:'Nigiri, shaped one piece at a time.',won:'KRW',best:'Pick',
-      f1:'Starter',f2:'Sashimi',f3:'Abalone',f4:'Sushi',f5:'Grilled fish',f6:'Tempura',f7:'Rice',flowN:'* Example flow; it changes with the day’s ingredients.',
-      sH:'Signature plates',d1:'Assorted sashimi (2)',d1p:'Thick-cut, varied fish. For 3: 95,000 · for 4: 130,000',d2:'Assorted sushi (12 pc)',d2p:'Twelve pieces, shaped by the chef.',d3:'Marinated tomato',d3p:'Chilled tomato steeped in dashi.',d4:'Miso-grilled mero',d4p:'Also loved: salt-grilled sea bream head (25,000).',ask:'Ask',
-      oH:'Full menu',oB:'From sashimi to konowata, grill, tempura and hot dishes. Menu and prices may change.',oF1:'KRW · VAT incl. · as of Dec 2026',oF2:'Ask the chef about allergies or ingredients.',
-      skH:'A glass for<br>every slice',skB:'Thick sashimi with clean sake. Ask the chef for a match with grilled and fried dishes.',ckB:'Free corkage',ck:'Bring your favourite bottle — Cheongwoo charges no corkage.',
-      gH:'Nights at Cheongwoo',gN:'* Some images are mood visuals and will be replaced with the restaurant’s own photos.',
+      c1:'Omakase',c1p:'The chef’s choice with the day’s best ingredients.',c2:'Cheongwoo set',c2p:'Otoshi, sashimi, sushi, grilled, fried and soup, in order.',c3:'Sushi course',c3p:'Nigiri one piece at a time — sushi counter only.',won:'KRW',best:'Pick',
+      f1:'Otoshi',f2:'Sashimi',f3:'Sushi',f4:'Grilled',f5:'Fried',f6:'Soup',flowN:'* Example flow; it changes with the day’s ingredients.',
+      sH:'Signature plates',d1:'Assorted sashimi (2)',d1p:'Thick-cut, varied fish. For 3: 95,000 · for 4: 130,000',d2:'Assorted sushi (12 pc)',d2p:'Twelve pieces, shaped by the chef.',d3:'Seared bluefin tuna',d3p:'Lightly seared bluefin, served with house side dishes.',d4:'Miso-grilled mero',d4p:'Also loved: salt-grilled sea bream head (25,000).',ask:'Ask',
+      oH:'Full menu',oB:'From sashimi to konowata, grill, tempura and hot dishes. Menu and prices may change.',oF1:'KRW · per the restaurant’s menu board',oF2:'Ask the chef about allergies or ingredients.',
+      skH:'A glass for<br>every slice',skB:'From premium Korean soju (Hwayo, Ilpoom Jinro) to Japanese shochu (Hyakunen no Kodoku, Manzen), Yebisu on draft and Suntory highballs. Ask the chef for a pairing.',ckB:'Free corkage',ck:'Bring your favourite bottle — Cheongwoo charges no corkage.',
+      gH:'Nights at Cheongwoo',gN:'* REAL marks the restaurant’s own photos; others are mood visuals.',
       rH:'Your seat tonight',rB:'Counter and group tables can be booked. For omakase or groups, please book a day ahead.',kakao:'View on Kakao Map ↗',
       b1:'Mon–Sat 17:30 – 23:40',b2:'Free corkage',b3:'Group seating',b4:'Parking in front',
       vH:'Find us',addr:'2F, 8-12 Haeundaehaebyeon-ro 209beon-gil, Haeundae-gu, Busan',vHours:'Mon–Sat 17:30 – 23:40<small>Closed Sundays · call to confirm public holidays</small>',
@@ -575,20 +635,21 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       pin:'Alley north of Haeundae Beach, 2nd floor. Look for the noren and lantern.',r1:'From Haeundae Stn exit 7',r1s:'About 690 m from exit 7 — an 11-minute walk.',
       r2:'From Haeundae Beach',r2s:'A few steps inland from the beach — perfect after a seaside walk.',r3:'By car',r3s:'Parking in front of the building. Call ahead on weekend evenings.',
       top:'Top ↑',credit:'Menu, prices and hours per Kakao Map listing (Dec 2026); subject to change.',fabMenu:'Menu'},
-    ja:{n1:'靑雨',n2:'コース',n3:'お品書き',n4:'日本酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
+    ja:{n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
       h1:'海雲台の路地の二階、暖簾の向こうで<br><em>厚切りの刺身</em>と一杯を。',
       hero:'店主がその日の魚を大きく切り、定食は一皿ずつ順にお出しします。静かに語らえる海雲台の夜。',
       hours:'月–土 17:30 – 23:40',hfSig:'刺身盛り合わせ 2人前 70,000',hfAcc:'海雲台駅7番出口 徒歩11分',
       inH:'静かな空間で味わう<br>大ぶりの刺身',inQ:'魚は歯ごたえが生きる厚さに。定食は急がず、一皿ずつ。',
       inB:'靑雨は店主が自ら料理し、お客様を迎える日本式の居酒屋です。冷たい刺身から温かい鮑と焼き魚、揚げ物、締めの食事まで、一つの流れのように続きます。',
-      k1:'月–土営業 · 日曜定休',k2b:'持込料無料',k2:'お好きなお酒をどうぞ',k3b:'団体席',k3:'バーテーブル · 団体可',k4b:'駐車',k4:'建物前に駐車可',
+      k1:'月–土営業 · 日曜定休',k2b:'持込料無料',k2:'お好きなお酒をどうぞ',k3b:'団体席',k3:'バーテーブル · 団体可',k4b:'2階の庭',k4:'ガラス窓沿いのテラス庭園',
+      gaH:'路地の二階、<br>ガラス越しの小さな庭',gaB:'階段を上がると、ガラス窓に沿って緑の庭と松が迎えます。海雲台の真ん中で一息つける、靑雨だけの二階の景色。',
       cH:'一度に並べず、<br>一皿ずつ続くコース',cB:'初めての方には靑雨定食がおすすめ。おまかせ、寿司コースもございます。',
       c1:'おまかせ',c1p:'その日最良の素材で店主が組み立てるコース。',c2:'靑雨定食',c2p:'刺身・鮑・寿司・焼き魚・揚げ物・食事が順に続く看板コース。',c3:'寿司コース',c3p:'一貫ずつ握る寿司中心のコース。',won:'ウォン',best:'おすすめ',
-      f1:'先付',f2:'刺身',f3:'鮑',f4:'寿司',f5:'焼き魚',f6:'揚げ物',f7:'お食事',flowN:'※構成例です。その日の仕入れにより変わります。',
-      sH:'靑雨の看板料理',d1:'刺身盛り合わせ（2人前）',d1p:'厚切りの多彩な魚。3人前95,000・4人前130,000',d2:'靑雨 寿司盛り合わせ（12貫）',d2p:'店主が一貫ずつ握る十二貫。',d3:'トマトのお浸し',d3p:'出汁がしみた冷たいトマト。',d4:'メロの味噌焼き',d4p:'鯛かぶと塩焼き（25,000）も人気です。',ask:'要問合せ',
-      oH:'お品書き',oB:'刺身からこのわた、焼物、揚物、温かい料理まで。内容と価格は変更になる場合があります。',oF1:'単位：ウォン · 税込 · 2026年12月現在',oF2:'アレルギーや食材は店主へお気軽にどうぞ。',
-      skH:'刺身ひと切れに<br>寄り添う一杯',skB:'厚切りの刺身とすっきりした日本酒。焼物や揚物に合うお酒は店主にどうぞ。',ckB:'持込料無料',ck:'大切なお酒をお持ちください。靑雨は持込料をいただきません。',
-      gH:'靑雨の夜',gN:'※一部はイメージ写真です。実際の店舗写真に順次差し替えます。',
+      f1:'お通し',f2:'刺身',f3:'寿司',f4:'焼物',f5:'揚物',f6:'汁物',flowN:'※構成例です。その日の仕入れにより変わります。',
+      sH:'靑雨の看板料理',d1:'刺身盛り合わせ（2人前）',d1p:'厚切りの多彩な魚。3人前95,000・4人前130,000',d2:'靑雨 寿司盛り合わせ（12貫）',d2p:'店主が一貫ずつ握る十二貫。',d3:'本鮪のたたき',d3p:'表面だけ炙った本鮪。小鉢とともに。',d4:'メロの味噌焼き',d4p:'鯛かぶと塩焼き（25,000）も人気です。',ask:'要問合せ',
+      oH:'お品書き',oB:'刺身からこのわた、焼物、揚物、温かい料理まで。内容と価格は変更になる場合があります。',oF1:'単位：ウォン · 店内お品書き基準',oF2:'アレルギーや食材は店主へお気軽にどうぞ。',
+      skH:'刺身ひと切れに<br>寄り添う一杯',skB:'華耀など韓国のプレミアム焼酎から、百年の孤独・萬膳など本格焼酎、ヱビス生、サントリーハイボールまで。',ckB:'持込料無料',ck:'大切なお酒をお持ちください。靑雨は持込料をいただきません。',
+      gH:'靑雨の夜',gN:'※REAL表示はお店の実際の写真、その他はイメージです。',
       rH:'今宵、靑雨のお席を',rB:'カウンター・団体席ともご予約いただけます。おまかせ・団体は前日までのご予約をおすすめします。',kakao:'カカオマップで見る ↗',
       b1:'月–土 17:30 – 23:40',b2:'持込料無料',b3:'団体席',b4:'建物前に駐車可',
       vH:'アクセス',addr:'釜山広域市 海雲台区 海雲台海辺路209番ギル 8-12 2階',vHours:'月–土 17:30 – 23:40<small>日曜定休 · 祝日はお電話でご確認ください</small>',
@@ -612,12 +673,12 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 
   /* ---------- gallery ---------- */
   const grid=document.getElementById('grid'),filters=document.getElementById('filters');
-  const FL={ko:{all:'전체',food:'음식',space:'공간',sake:'사케',real:'실제 매장'},en:{all:'All',food:'Food',space:'Space',sake:'Sake',real:'Real photos'},ja:{all:'すべて',food:'料理',space:'空間',sake:'日本酒',real:'店舗写真'}};
+  const FL={ko:{all:'전체',real:'실제 매장',food:'음식',space:'공간',menu:'메뉴판'},en:{all:'All',real:'Real photos',food:'Food',space:'Space',menu:'Menu boards'},ja:{all:'すべて',real:'店舗写真',food:'料理',space:'空間',menu:'お品書き'}};
   let curF='all';
   const hasReal=GALLERY.some(g=>g.real);
-  const renderFilters=()=>{const keys=['all',...(hasReal?['real']:[]),'food','space','sake'];
+  const renderFilters=()=>{const keys=['all',...(hasReal?['real']:[]),'food','space','menu'];
     filters.innerHTML=keys.map(k=>`<button type="button" aria-pressed="${k===curF}" data-f="${k}">${FL[lang][k]}</button>`).join('')};
-  grid.innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" data-i="${i}" data-c="${g.c}" data-real="${!!g.real}"><img src="${esc(g.src)}" alt="${esc(g.t)}" loading="lazy"><figcaption>${esc(g.t)}${g.real?' · 실제 매장':''}</figcaption></figure>`).join('');
+  grid.innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" data-i="${i}" data-c="${g.c}" data-real="${!!g.real}"><img src="${esc(g.src)}" alt="${esc(g.t)}" loading="lazy"><figcaption>${esc(g.t)}</figcaption>${g.real?'<span class="rbadge">REAL</span>':''}</figure>`).join('');
   const applyF=()=>grid.querySelectorAll('figure').forEach(f=>{f.hidden=!(curF==='all'||(curF==='real'?f.dataset.real==='true':f.dataset.c===curF))});
   filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curF=b.dataset.f;renderFilters();applyF()});
   if(GALLERY.every(g=>g.real))document.getElementById('galNote').hidden=true;
@@ -630,6 +691,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   const step=d=>{const v=vis();const k=v.indexOf(lbI);show(v[(k+d+v.length)%v.length])};
   grid.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLb(+f.dataset.i)});
   grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f)openLb(+f.dataset.i)}});
+  document.addEventListener('click',e=>{if(e.target.closest('#boardBtn'))openLb(GALLERY.findIndex(g=>g.src.includes('menu-1')))});
   lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
