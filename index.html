@@ -1,615 +1,490 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c0b0a">
-<title>청우 靑雨 · 해운대 사시미 이자카야</title>
-<meta name="description" content="부산 해운대 일본식 주점 청우(靑雨). 오너 셰프가 도톰하게 써는 모둠사시미, 청우정식·오마카세, 콜키지 무료. 월–토 17:30–23:40(일요일 휴무), 해운대역 7번 출구 도보 약 11분.">
-<meta property="og:title" content="청우 靑雨 · 해운대 사시미 이자카야">
-<meta property="og:description" content="도톰한 모둠사시미와 청우정식, 오마카세. 해운대해변로209번길 8-12 2층 · 051-743-3448">
+<title>청우 靑雨 · 해운대 일본식 주점</title>
+<meta name="description" content="부산 해운대 일본식 주점 청우(靑雨). 도톰하게 썬 모둠사시미, 청우정식·오마카세, 콜키지 무료. 월–토 17:30–23:40 · 해운대해변로209번길 8-12 2층 · 051-743-3448">
+<meta property="og:title" content="청우 靑雨 · 해운대 일본식 주점">
+<meta property="og:description" content="도톰하게 썬 사시미, 한 접시씩 이어지는 정식. 해운대해변로209번길 8-12 2층 · 051-743-3448">
 <meta property="og:image" content="img/ai-hero.webp">
-<meta property="og:type" content="restaurant">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<script>
+/* 주간·야간: 저장된 선택이 없으면 06~17시는 주간, 나머지는 야간 */
+(function(){var t;try{t=localStorage.getItem('cw-theme')}catch(e){}if(!t){var h=new Date().getHours();t=(h>=6&&h<17)?'day':'night'}document.documentElement.setAttribute('data-theme',t)})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"청우 (靑雨)","servesCuisine":["Japanese","Sashimi","Izakaya"],
 "address":{"@type":"PostalAddress","streetAddress":"해운대해변로209번길 8-12 2층","addressLocality":"해운대구","addressRegion":"부산","postalCode":"48093","addressCountry":"KR"},
-"telephone":"+82-51-743-3448","openingHours":"Mo-Sa 17:30-23:40","priceRange":"₩₩₩","acceptsReservations":"True","hasMap":"https://place.map.kakao.com/27588365","sameAs":["https://m.place.naver.com/restaurant/37427301/home","https://place.map.kakao.com/27588365"]}
+"telephone":"+82-51-743-3448","openingHours":"Mo-Sa 17:30-23:40","priceRange":"₩₩₩","acceptsReservations":"True",
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":"29","bestRating":"5"},
+"sameAs":["https://m.place.naver.com/restaurant/37427301/home","https://place.map.kakao.com/27588365"]}
 </script>
 <style>
 /*
-VOICE  : 해운대 골목의 늦은 밤, 말수 적은 오너 셰프의 카운터. 조용하고 단단한 고급감.
-IDEA   : 노렌을 걷고 들어가는 순서 — 골목 → 카운터 → 한 접시 → 오시나가키(메뉴판) → 한 잔 → 다시 밤바다.
-PICTURE: 천천히 움직이는 풀스크린 사진 히어로, 붓글씨 세로 '青雨'와 주홍 낙관, 한지 질감의 메뉴판.
-COLOUR : 먹 #0c0b0a / 숯 #16130f / 한지 #efe6d4 / 등불 #c99a5b / 낙관 #b0321f
-TYPE   : Yuji Boku(붓) + Noto Serif KR(명조) + Cormorant(영문 라벨)
+VOICE  : 말수 적은 오너 셰프의 가게. 인쇄된 메뉴판처럼 정갈하고, 숫자는 또렷하게.
+IDEA   : 종이 메뉴판과 가게 앞 간판 — 섹션마다 다른 '인쇄물'처럼 짠다(가격표, 실물 메뉴판, 띠 배너, 리뷰 스크랩).
+PICTURE: 사시미 영상, 테이블 위 실물 메뉴판 세 장, 카카오맵 후기 스크랩.
+COLOUR : 야간 먹 #0c0b0a / 주간 한지 #f1e9da, 등불 금 · 낙관 주홍 공통.
+TYPE   : 명조(Noto Serif KR)는 이름과 제목에만, 숫자·정보는 고딕(Noto Sans KR) 탭룰러 숫자로.
 */
-:root{
-  color-scheme:dark;
-  --ink:#0c0b0a;--char:#16130f;--char2:#1d1914;--paper:#efe6d4;--paper2:#e6dbc5;
-  --muted:#a99f8c;--dim:#756b5e;--amber:#c99a5b;--seal:#b0321f;--line:rgba(201,154,91,.22);
-  --serif:"Noto Serif KR","Noto Serif JP",serif;--latin:"Cormorant Garamond",Georgia,serif;--brush:"Yuji Boku","Noto Serif JP",serif;
-  --pad:clamp(20px,6vw,96px);--hdr:78px;
-}
+:root{--serif:"Noto Serif KR","Noto Serif JP",serif;--sans:"Noto Sans KR",system-ui,sans-serif;--brush:"Yuji Boku","Noto Serif JP",serif;--pad:clamp(20px,5vw,80px);--hdr:72px;--max:1320px}
+html[data-theme=night]{color-scheme:dark;--bg:#0c0b0a;--bg2:#15120e;--bg3:#1d1914;--fg:#efe6d4;--muted:#b0a591;--dim:#7d7365;--gold:#c99a5b;--seal:#b4341f;--line:rgba(201,154,91,.24);--paper:#f4ede0;--paperInk:#2a231b;--shadow:0 30px 60px rgba(0,0,0,.55)}
+html[data-theme=day]{color-scheme:light;--bg:#f1e9da;--bg2:#e9dfcc;--bg3:#e1d5bf;--fg:#1e1913;--muted:#5d5347;--dim:#8a7f70;--gold:#8b5a22;--seal:#a8301c;--line:rgba(70,52,30,.2);--paper:#fbf7ef;--paperInk:#2a231b;--shadow:0 24px 50px rgba(70,50,25,.22)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--hdr)}
-body{margin:0;background:var(--ink);color:var(--paper);font:300 16px/1.9 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;width:100%;height:100%;object-fit:cover}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4,p,figure,dl,dd,ul{margin:0}ul{padding:0;list-style:none}
-:focus-visible{outline:1px solid var(--amber);outline-offset:4px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.06;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.num{font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-theme=night] body::after{mix-blend-mode:overlay;opacity:.07}
+.seal{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--seal);color:var(--seal);font:500 10px/1.05 "Noto Serif JP",serif;writing-mode:vertical-rl;border-radius:2px}
+.kicker{display:flex;align-items:center;gap:14px;font:700 13px/1 var(--sans);letter-spacing:.08em;color:var(--seal)}
+.kicker::after{content:"";flex:0 0 34px;height:1px;background:currentColor;opacity:.6}
+.title{font:500 clamp(30px,3.6vw,50px)/1.3 var(--serif);letter-spacing:-.03em;word-break:keep-all}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--gold);border-bottom:1px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--fg);color:var(--bg);font-weight:500;font-size:15px;white-space:nowrap;transition:opacity .25s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--fg);opacity:1}
 
-.label{font:400 12px/1 var(--latin);letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
-.label::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px;opacity:.7}
-.h2{font:400 clamp(30px,4.4vw,56px)/1.25 var(--serif);letter-spacing:-.03em;text-wrap:balance;margin-top:22px;word-break:keep-all}
-.body{color:var(--muted);max-width:36em;margin-top:24px;word-break:keep-all}
-.seal{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--seal);color:#f3dccf;font:500 11px/1 "Noto Serif JP",serif;writing-mode:vertical-rl;letter-spacing:-.05em;border-radius:2px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 22px;border:1px solid var(--amber);color:var(--amber);font-size:14px;letter-spacing:.1em;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
-.cta:hover,.cta.fill{background:var(--amber);color:var(--ink)}
-.cta.fill:hover{background:var(--paper);border-color:var(--paper)}
-section{position:relative}
-
-/* header */
-.hdr{position:fixed;inset:0 0 auto;z-index:30;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-inline:var(--pad);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-.hdr.solid{background:rgba(12,11,10,.88);backdrop-filter:blur(12px);border-color:var(--line)}
-.brand{display:flex;align-items:center;gap:12px}
+/* ── header */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;height:var(--hdr);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:28px}
+.hdr.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
 .brand b{font:400 30px/1 var(--brush)}
-.brand span{font:400 11px/1 var(--latin);letter-spacing:.3em;color:var(--muted)}
-.nav{display:flex;gap:clamp(16px,2.2vw,38px);font-size:14px;letter-spacing:.06em}
-.nav a{position:relative;padding:8px 0}
-.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--amber);transition:right .35s}
-.nav a:hover::after,.nav a.on::after{right:0}
-.tools{display:flex;align-items:center;gap:6px}
-.lang button{padding:10px 6px;font:400 12px/1 var(--latin);letter-spacing:.12em;color:var(--dim);min-height:44px}
-.lang button[aria-pressed=true]{color:var(--amber)}
+.brand span{font:500 14px/1 var(--serif);color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+.nav{display:flex;gap:clamp(14px,2vw,30px);margin-left:auto;font-size:15px}
+.nav a{padding:6px 0;color:var(--muted);transition:color .2s}
+.nav a:hover,.nav a.on{color:var(--fg)}
+.tools{display:flex;align-items:center;gap:10px}
+.theme{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.theme button{font-size:13px;padding:5px 12px;border-radius:999px;color:var(--muted);min-height:32px}
+.theme button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.lang{display:flex}
+.lang button{font-size:12px;padding:8px 6px;color:var(--dim);min-height:40px;letter-spacing:.06em}
+.lang button[aria-pressed=true]{color:var(--fg);font-weight:700}
+.hdr .btn{min-height:40px;padding:0 16px;font-size:14px}
 .burger{display:none;width:44px;height:44px;position:relative}
-.burger i{position:absolute;left:11px;right:11px;height:1px;background:var(--paper);transition:transform .3s,top .3s}
-.burger i:first-child{top:18px}.burger i:last-child{top:26px}
-.burger[aria-expanded=true] i:first-child{top:22px;transform:rotate(45deg)}
-.burger[aria-expanded=true] i:last-child{top:22px;transform:rotate(-45deg)}
-.drawer{position:fixed;inset:0;z-index:29;background:rgba(12,11,10,.97);display:grid;align-content:center;gap:4px;padding:var(--pad);opacity:0;pointer-events:none;transition:opacity .35s}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--fg);transition:transform .3s,top .3s}
+.burger i:first-child{top:17px}.burger i:last-child{top:26px}
+.burger[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:39;background:var(--bg);display:grid;align-content:center;padding:var(--pad);opacity:0;pointer-events:none;transition:opacity .3s}
 .drawer.open{opacity:1;pointer-events:auto}
-.drawer a{font:400 28px/1.6 var(--serif);border-bottom:1px solid var(--line);padding:10px 0}
-.drawer .tel{font-size:16px;color:var(--amber);border:0;margin-top:18px}
+.drawer a{font:500 26px/1.5 var(--serif);padding:12px 0;border-bottom:1px solid var(--line)}
+.drawer .theme{justify-self:start;margin-top:26px}
 
-/* hero — moving slideshow */
-.hero{height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
-.slides{position:absolute;inset:0;z-index:-2}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
-.slide.on{opacity:1}
-.slide video{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.slide img{transform:scale(1.18) translate3d(var(--fx,0),var(--fy,0),0);transition:transform 9s linear}
-.slide.on img{transform:scale(1.02) translate3d(0,0,0)}
-.slide:nth-child(1){--fx:3%;--fy:1%}.slide:nth-child(2){--fx:-3%;--fy:-1%}.slide:nth-child(3){--fx:0;--fy:3%}.slide:nth-child(4){--fx:-2%;--fy:2%}
-.slide:nth-child(1) img{object-position:62% 50%}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,rgba(12,11,10,.93) 0%,rgba(12,11,10,.66) 32%,rgba(12,11,10,.08) 64%,rgba(12,11,10,.3) 100%),
-             linear-gradient(0deg,var(--ink) 0%,transparent 32%),linear-gradient(180deg,rgba(12,11,10,.6),transparent 22%)}
-.rain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
-  background-image:repeating-linear-gradient(100deg,transparent 0 46px,rgba(239,230,212,.06) 46px 47px,transparent 47px 120px);
-  background-size:240px 240px;animation:rain 1.6s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 40%,#000)}
-@keyframes rain{to{background-position:-60px 240px}}
-.hero-in{position:absolute;inset:var(--hdr) var(--pad) 0;display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,80px);align-items:center}
-.vlogo{writing-mode:vertical-rl;font:400 clamp(96px,13vw,190px)/1 var(--brush);color:var(--paper);text-shadow:0 10px 40px rgba(0,0,0,.6);position:relative;opacity:0;animation:ink 1.8s .2s forwards}
-.vlogo .seal{position:absolute;left:-14px;bottom:-34px;width:34px;height:34px;font-size:12px}
-@keyframes ink{from{opacity:0;filter:blur(12px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
-.hero-copy{max-width:640px;opacity:0;animation:rise 1.2s 1s forwards}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero h1{font:300 clamp(30px,3.3vw,48px)/1.42 var(--serif);letter-spacing:-.03em;margin-top:26px;word-break:keep-all}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .body{color:#cfc5b2}
-.hero .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.hero-foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(12,11,10,.9),rgba(12,11,10,.4))}
-.hero-foot div{padding:18px var(--pad) 20px;border-right:1px solid var(--line);font-size:14px;color:var(--paper)}
-.hero-foot div:first-child{padding-left:var(--pad)}
-.hero-foot div:not(:first-child){padding-left:28px}
-.hero-foot div:last-child{border:0}
-.hero-foot small{display:block;font:400 11px/1.4 var(--latin);letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-bottom:4px}
-.dots{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);display:grid;gap:12px}
-.dots button{width:2px;height:28px;background:rgba(239,230,212,.25);padding:0;transition:background .4s,height .4s}
-.dots button.on{background:var(--amber);height:46px}
+/* ── hero */
+.hero{display:grid;grid-template-columns:minmax(300px,4fr) 8fr;min-height:100svh;padding-top:var(--hdr)}
+.hero-side{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,6vw,90px) var(--pad) clamp(30px,4vw,50px);border-right:1px solid var(--line)}
+.hero-side h1{font:600 clamp(64px,8vw,124px)/1 var(--serif);letter-spacing:-.06em;display:flex;align-items:flex-start;gap:16px}
+.hero-side h1 small{font:400 clamp(30px,3vw,44px)/1 var(--brush);letter-spacing:0;color:var(--muted);margin-top:.18em}
+.hero-side .sub{margin-top:22px;font:500 clamp(17px,1.4vw,20px)/1.6 var(--serif);color:var(--muted)}
+.hero-side .seal{margin-top:28px;width:34px;height:34px;font-size:12px}
+.hero-info{display:grid;gap:4px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:40px}
+.hero-info b{color:var(--fg);font-weight:500}
+.hero-side .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-media{position:relative;overflow:hidden;background:#000}
+.hero-media video{position:absolute;inset:0}
+.vctl{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;padding:8px 14px;border-radius:999px;font-size:12px}
+.vctl button{width:24px;height:24px;color:#fff;font-size:12px}
+.vbar{width:120px;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:#fff}
 
-/* intro */
-.intro{padding:clamp(90px,13vw,180px) var(--pad);display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,110px);align-items:center;background:radial-gradient(ellipse 60% 70% at 85% 40%,rgba(201,154,91,.08),transparent 70%),var(--ink)}
-.intro-photo{position:relative;aspect-ratio:3/2;overflow:hidden}
-.intro-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
-.quote{font:400 clamp(20px,2vw,26px)/1.7 var(--serif);color:var(--paper);margin-top:30px;padding-left:22px;border-left:1px solid var(--seal);word-break:keep-all}
-.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:40px;background:var(--line);border:1px solid var(--line)}
-.keys div{background:var(--ink);padding:18px 16px}
-.keys b{display:block;font:400 22px/1.2 var(--serif);color:var(--paper)}
-.keys span{display:block;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+/* ── chef band */
+.chef{position:relative;min-height:min(78vh,720px);display:grid;align-items:center;isolation:isolate;overflow:hidden}
+.chef img{position:absolute;inset:0;z-index:-2;object-position:30% 50%}
+.chef::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--bg) 92%,transparent) 62%)}
+.chef .wrap{width:100%;display:flex;justify-content:flex-end}
+.chef-copy{width:min(500px,100%)}
+.chef-copy .title{margin-top:20px;font-size:clamp(30px,3.4vw,46px)}
+.chef-copy p{margin-top:22px;color:var(--muted);word-break:keep-all}
+.chef-copy ul{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:26px;font-size:14px}
+.chef-copy li::before{content:"·";color:var(--seal);margin-right:8px;font-weight:700}
 
-/* real garden */
-.garden{padding:clamp(80px,10vw,150px) var(--pad);border-top:1px solid var(--line)}
-.garden-grid{display:grid;grid-template-columns:4fr 5fr 3fr;grid-template-rows:auto auto;gap:clamp(14px,2vw,28px);align-items:end}
-.garden figure{position:relative;overflow:hidden;background:var(--char2)}
-.garden figure img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.garden figure:hover img{transform:scale(1.04)}
-.gd1{grid-row:1/3;aspect-ratio:9/14}
-.gd-copy{grid-column:2/4;align-self:start;padding-bottom:20px}
-.gd2{aspect-ratio:16/10}
-.gd3{aspect-ratio:3/4}
-@media (max-width:760px){.garden-grid{grid-template-columns:1fr 1fr}.gd-copy{grid-column:1/-1;grid-row:1}.gd1{grid-row:auto;grid-column:1/-1;aspect-ratio:4/5}.gd2{grid-column:1/-1}.gd3{grid-column:1/-1;aspect-ratio:4/3}}
+/* ── course: printed price list */
+.course{padding:clamp(80px,10vw,140px) 0}
+.course .wrap{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,4vw,60px);align-items:start}
+.vlabel{font:600 clamp(34px,3.2vw,46px)/1.15 var(--serif);color:var(--seal);writing-mode:vertical-rl;letter-spacing:.2em;justify-self:start}
+.plist li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.plist li:first-child{border-top:2px solid var(--fg)}
+.plist h3{font:600 clamp(22px,2vw,28px)/1.3 var(--serif)}
+.plist .dots{border-bottom:1px dotted var(--dim);transform:translateY(-6px)}
+.plist .p{font:500 clamp(22px,2vw,28px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.plist .p small{font-size:15px;margin-left:2px;color:var(--muted)}
+.plist .d{grid-column:1/-1;color:var(--muted);font-size:14px;margin-top:-6px}
+.plist .tag{display:inline-block;vertical-align:middle;margin-left:10px;font:700 11px/1 var(--sans);color:#fff;background:var(--seal);padding:5px 7px;letter-spacing:.04em}
+.sashimi-row{margin-top:30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 26px;padding:20px 0;border-top:1px solid var(--line);border-bottom:2px solid var(--fg)}
+.sashimi-row h3{font:600 22px/1.3 var(--serif);margin-right:auto}
+.sashimi-row span{font-size:17px}
+.sashimi-row b{font:500 20px/1 var(--sans);font-variant-numeric:tabular-nums;margin-left:6px}
+.course-photo{position:relative;aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow)}
+.course-photo figcaption{position:absolute;left:16px;bottom:14px;font-size:12px;color:#fff;opacity:.85}
+.flow{margin-top:26px;font-size:14px;color:var(--muted)}
+.flow b{color:var(--fg);font-weight:500}
 
-/* course flow */
-.course{padding:clamp(90px,11vw,160px) var(--pad);background:var(--char);border-block:1px solid var(--line)}
-.course-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(40px,5vw,70px)}
-.cc{position:relative;border:1px solid var(--line);padding:34px 30px 30px;background:linear-gradient(180deg,rgba(201,154,91,.06),transparent 60%)}
-.cc.feat{border-color:var(--amber)}
-.cc .k{font:400 12px/1 var(--latin);letter-spacing:.28em;color:var(--amber);text-transform:uppercase}
-.cc h3{font:400 28px/1.3 var(--serif);margin-top:16px}
-.cc .p{font:400 22px/1 var(--latin);letter-spacing:.04em;color:var(--paper);margin-top:12px}
-.cc .p small{font:300 13px/1 var(--serif);color:var(--muted);margin-left:6px}
-.cc p{color:var(--muted);font-size:14px;margin-top:16px;word-break:keep-all}
-.cc .badge{position:absolute;top:-1px;right:24px;background:var(--seal);color:#f3dccf;font-size:11px;letter-spacing:.14em;padding:6px 10px}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:clamp(36px,4vw,56px);font-size:14px;color:var(--paper)}
-.flow span{display:inline-flex;align-items:center}
-.flow span:not(:last-child)::after{content:"";width:clamp(14px,3vw,42px);height:1px;background:var(--line);margin:0 12px}
-.flow-note{color:var(--dim);font-size:12px;margin-top:12px}
+/* ── paper menu boards */
+.boards{padding:clamp(80px,10vw,140px) 0 clamp(60px,8vw,110px);background:
+  linear-gradient(180deg,var(--bg) 0,transparent 140px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 120px),
+  linear-gradient(180deg,#3a2a1c,#2a1e14)}
+html[data-theme=day] .boards{background:linear-gradient(180deg,var(--bg) 0,transparent 140px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 120px),linear-gradient(180deg,#b38b5f,#9c764c)}
+.boards-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;color:#f4ede0}
+.boards-head .kicker{color:#f0b9a8}
+.boards-head .title{color:#f7f0e3;margin-top:16px}
+.boards-head p{color:rgba(247,240,227,.75);font-size:14px}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,46px);margin-top:clamp(36px,4vw,56px);align-items:start}
+.sheet{background:var(--paper);padding:10px;box-shadow:0 26px 50px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.08);transform:rotate(var(--r,0deg));transition:transform .4s;cursor:zoom-in}
+.sheet:hover{transform:rotate(0) translateY(-6px)}
+.sheet:nth-child(1){--r:-1.6deg}.sheet:nth-child(2){--r:.8deg;margin-top:26px}.sheet:nth-child(3){--r:-.6deg;margin-top:8px}
+.sheet img{height:auto;aspect-ratio:327/763;object-fit:contain;background:#fff}
+.sheet figcaption{font:500 13px/1.4 var(--sans);color:var(--paperInk);padding:10px 4px 2px;display:flex;justify-content:space-between}
+.textmenu{margin-top:44px;text-align:center}
+.textmenu .btn{background:#f4ede0;color:#2a231b}
+.tm{background:var(--bg);color:var(--fg);margin-top:30px;padding:clamp(24px,3vw,40px);text-align:left;box-shadow:var(--shadow)}
+.tm[hidden]{display:none}
+.cats{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.cats button{padding:12px 14px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:46px}
+.cats button[aria-selected=true]{color:var(--fg);border-color:var(--seal);font-weight:500}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,70px);margin-top:10px}
+.mi{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:14px 0;border-bottom:1px dotted var(--line)}
+.mi h4{font:500 17px/1.45 var(--serif);word-break:keep-all}
+.mi h4 small{display:block;font:400 12px/1.4 var(--sans);color:var(--dim)}
+.mi .p{font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mi p{grid-column:1/-1;color:var(--muted);font-size:13px}
 
-/* signature rail */
-.sig{padding:clamp(90px,12vw,170px) 0}
-.sig-head{padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.rail{margin-top:clamp(40px,5vw,70px);display:grid;grid-auto-flow:column;grid-auto-columns:clamp(250px,26vw,380px);gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 26px;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
-.dish{scroll-snap-align:start}
-.dish .ph{aspect-ratio:4/5;overflow:hidden;background:var(--char2)}
-.dish .ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.dish:hover .ph img{transform:scale(1.06)}
-.dish-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.dish h3{font:400 21px/1.3 var(--serif)}
-.price{font:400 16px/1 var(--latin);letter-spacing:.04em;color:var(--amber);white-space:nowrap}
-.dish p{color:var(--muted);font-size:14px;margin-top:12px;word-break:keep-all}
-.rail-nav{display:flex;gap:8px;padding-inline:var(--pad);margin-top:8px}
-.rail-nav button{width:48px;height:48px;border:1px solid var(--line);color:var(--amber);font-size:18px}
-.rail-nav button:hover{border-color:var(--amber)}
+/* ── drinks band */
+.drinks{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--bg2);border-block:1px solid var(--line)}
+.drinks-copy{padding:clamp(50px,7vw,100px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.drinks-copy .row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.drinks-copy .row span{font:600 18px/1 var(--serif);color:var(--muted);padding-right:24px;border-right:1px solid var(--line)}
+.drinks-copy .big{font:700 clamp(46px,6vw,86px)/1.05 var(--serif);letter-spacing:-.04em}
+.drinks-copy p{margin-top:22px;color:var(--muted);max-width:34em;word-break:keep-all}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-top:30px;max-width:620px}
+.dl div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.dl b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drinks figure{min-height:420px;position:relative}
 
-/* full menu — oshinagaki */
-.oshi{padding:clamp(90px,12vw,170px) var(--pad);background:
-  radial-gradient(ellipse 70% 50% at 50% 0%,rgba(201,154,91,.10),transparent 70%),var(--char);border-block:1px solid var(--line)}
-.oshi-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
-.oshi-v{font:400 clamp(60px,7vw,96px)/1 var(--brush);writing-mode:vertical-rl;color:rgba(239,230,212,.12)}
-.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:40px;border-bottom:1px solid var(--line)}
-.cats button{padding:14px 18px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;min-height:48px}
-.cats button[aria-selected=true]{color:var(--paper);border-color:var(--amber)}
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,90px);margin-top:30px}
-.mi{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:20px 0;border-bottom:1px dashed rgba(201,154,91,.2)}
-.mi h4{font:400 19px/1.4 var(--serif);word-break:keep-all}
-.mi h4 small{font:400 13px/1 var(--latin);font-style:italic;color:var(--dim);margin-left:8px;letter-spacing:.02em}
-.mi .price{font-size:18px}
-.mi p{grid-column:1/-1;color:var(--muted);font-size:13px;word-break:keep-all}
-.mi .tag{display:inline-block;font:500 10px/1 var(--serif);color:#f3dccf;background:var(--seal);padding:4px 6px;margin-left:8px;vertical-align:3px;letter-spacing:.06em}
-.linkbtn{color:var(--amber);text-decoration:underline;text-underline-offset:4px;padding:0}
-.oshi-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:34px;color:var(--dim);font-size:13px}
+/* ── reviews: scrapbook of real captures */
+.reviews{padding:clamp(80px,10vw,140px) 0}
+.reviews .wrap{display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:clamp(30px,5vw,80px);align-items:start}
+.rv-side{position:sticky;top:calc(var(--hdr) + 30px)}
+.rv-side .title{margin-top:18px}
+.score{display:flex;align-items:flex-end;gap:14px;margin-top:30px}
+.score b{font:500 clamp(70px,7vw,104px)/.85 var(--sans);letter-spacing:-.04em}
+.score div{padding-bottom:6px}
+.score i{display:block;font-style:normal;color:var(--seal);font-size:20px;letter-spacing:3px}
+.score small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.bars{margin-top:26px;display:grid;gap:10px;max-width:320px}
+.bars div{display:grid;grid-template-columns:56px 1fr 34px;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.bars s{display:block;height:6px;background:var(--line);text-decoration:none;position:relative}
+.bars s i{position:absolute;inset:0 auto 0 0;background:var(--fg)}
+.rv-side .link{margin-top:30px}
+.caps{columns:2 300px;column-gap:22px}
+.cap{break-inside:avoid;margin:0 0 22px;background:#fff;padding:12px 12px 10px;box-shadow:0 1px 0 rgba(0,0,0,.06),var(--shadow);transform:rotate(var(--r,0deg))}
+.cap:nth-child(3n+1){--r:-.5deg}.cap:nth-child(3n+2){--r:.4deg}
+.cap img{height:auto}
+.cap figcaption{display:flex;justify-content:space-between;font-size:11px;color:#8a8a8a;padding:8px 2px 0;border-top:1px solid #eee;margin-top:6px}
+.rv-note{font-size:12px;color:var(--dim);margin-top:8px}
 
-/* sake */
-.sake{min-height:min(92vh,900px);display:grid;align-items:center;overflow:hidden;isolation:isolate}
-.sake .bg{position:absolute;inset:0;z-index:-2}
-.sake .bg img{object-position:30% 50%;transform:scale(1.08);transition:transform 8s ease}
-.sake.in .bg img{transform:scale(1)}
-.sake::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(12,11,10,.95) 8%,rgba(12,11,10,.75) 40%,rgba(12,11,10,.05) 75%)}
-.sake-card{justify-self:end;width:min(540px,100%);margin-right:var(--pad);padding:clamp(28px,4vw,56px) 0}
-.corkage{display:flex;align-items:center;gap:18px;margin-top:34px;padding:20px 22px;border:1px solid var(--amber);background:rgba(12,11,10,.5)}
-.corkage b{font:400 26px/1 var(--brush);color:var(--amber);white-space:nowrap;flex:none}
-.corkage span{font-size:14px;color:var(--paper);word-break:keep-all}
-
-/* gallery */
-.gal{padding:clamp(90px,12vw,170px) var(--pad)}
-.gal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.filters{display:flex;flex-wrap:wrap;gap:6px}
-.filters button{padding:10px 16px;font-size:13px;border:1px solid var(--line);color:var(--muted);min-height:44px}
-.filters button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
-.grid{columns:3 280px;column-gap:clamp(12px,1.5vw,20px);margin-top:clamp(36px,4vw,60px)}
-.grid figure{break-inside:avoid;margin-bottom:clamp(12px,1.5vw,20px);overflow:hidden;position:relative;cursor:zoom-in;background:var(--char2)}
-.grid img{height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
-.grid figure:hover img{transform:scale(1.04)}
-.grid figcaption{position:absolute;inset:auto 0 0;padding:28px 16px 14px;background:linear-gradient(0deg,rgba(12,11,10,.85),transparent);font-size:13px;opacity:0;transition:opacity .4s}
-.grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1}
-.grid figure[hidden]{display:none}
-.rbadge{position:absolute;top:10px;left:10px;font:500 10px/1 var(--latin);letter-spacing:.2em;background:var(--seal);color:#f3dccf;padding:5px 7px}
-.lb{position:fixed;inset:0;z-index:70;background:rgba(8,7,6,.96);display:grid;place-items:center;padding:60px 20px;opacity:0;pointer-events:none;transition:opacity .3s}
-.lb.open{opacity:1;pointer-events:auto}
-.lb img{max-width:min(1200px,92vw);max-height:80vh;width:auto;height:auto;object-fit:contain}
-.lb p{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px}
-.lb button{position:absolute;color:var(--paper);font-size:28px;width:56px;height:56px}
-.lb .x{top:16px;right:16px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
-.note-ai{color:var(--dim);font-size:12px;margin-top:14px}
-
-/* reserve */
-.reserve{padding:clamp(100px,13vw,180px) var(--pad);text-align:center;background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(176,50,31,.14),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px),var(--char);border-block:1px solid var(--line);overflow:hidden}
-.reserve .rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;z-index:-1;filter:saturate(.8)}
-.reserve{isolation:isolate}
-.reserve::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--char) 0%,rgba(22,19,15,.55) 30%,rgba(22,19,15,.55) 70%,var(--char) 100%)}
-.reserve .vword{font:400 clamp(70px,9vw,120px)/1 var(--brush);color:rgba(239,230,212,.06);position:absolute;top:50%;left:var(--pad);transform:translateY(-50%);writing-mode:vertical-rl;pointer-events:none}
-.reserve .h2,.reserve .body{margin-inline:auto}
-.reserve .label::before{display:none}
-.bignum{display:block;font:400 clamp(40px,6vw,76px)/1 var(--latin);letter-spacing:.06em;color:var(--paper);margin-top:34px}
-.bignum:hover{color:var(--amber)}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
-.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:13px;color:var(--muted)}
-.badges span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--seal);margin-right:10px;transform:rotate(45deg) translateY(-2px)}
-
-/* visit */
-.visit{display:grid;grid-template-columns:5fr 7fr;min-height:720px;border-bottom:1px solid var(--line)}
-.visit-info{padding:clamp(70px,9vw,130px) var(--pad)}
-.visit address{font-style:normal;font-size:clamp(20px,1.9vw,25px);line-height:1.55;margin-top:28px;word-break:keep-all}
-.facts{margin-top:34px;display:grid;gap:0;border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.facts dt{font:400 12px/1.8 var(--latin);letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-.facts dd{color:var(--paper);font-size:15px;word-break:keep-all}
-.facts dd small{display:block;color:var(--muted);font-size:13px}
-.visit .actions{justify-content:flex-start}
-.map{position:relative;background:#14110e;min-height:420px}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.85) invert(.92) hue-rotate(180deg) brightness(.92) contrast(.9)}
-.map .pin{position:absolute;left:24px;top:24px;z-index:2;background:rgba(12,11,10,.9);border:1px solid var(--line);padding:16px 18px;max-width:280px}
-.map .pin b{font:400 26px/1 var(--brush)}
-.map .pin p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
-.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
-.route div{background:var(--ink);padding:28px var(--pad) 30px}
-.route div:not(:first-child){padding-left:30px}
-.route b{display:block;font:400 18px/1.4 var(--serif)}
-.route span{display:block;color:var(--muted);font-size:14px;margin-top:8px;word-break:keep-all}
-.route small{font:400 11px/1 var(--latin);letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
-
-/* reviews */
-.voices{padding:clamp(90px,11vw,160px) 0;background:var(--char);border-top:1px solid var(--line)}
-.voices-head{padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.score{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:14px 20px}
-.score:hover{border-color:var(--amber)}
-.score b{font:400 44px/1 var(--latin);color:var(--paper)}
-.score i{display:block;font-style:normal;color:var(--amber);letter-spacing:2px}
-.score small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.vrail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,30vw,400px);gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:clamp(36px,4vw,56px) var(--pad) 22px;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
-.vcard{scroll-snap-align:start;border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,rgba(201,154,91,.05),transparent 60%)}
-.vcard p{font:400 19px/1.65 var(--serif);color:var(--paper);word-break:keep-all}
-.vcard p::before{content:"“";color:var(--seal);font-size:34px;line-height:0;vertical-align:-12px;margin-right:4px}
-.vcard .vf{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-top:auto}
-.vcard .st{color:var(--amber);letter-spacing:1px}
-.vnote{padding-inline:var(--pad);color:var(--dim);font-size:12px;margin-top:8px}
-/* blog */
-.blog{padding:clamp(90px,11vw,160px) var(--pad);border-top:1px solid var(--line)}
-.blog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.bstat{display:flex;align-items:baseline;gap:10px}
-.bstat b{font:400 clamp(48px,6vw,80px)/1 var(--latin);color:var(--amber)}
-.bstat span{color:var(--muted);font-size:14px}
-.bsearch{margin-top:34px}
-.bsearch input{width:min(100%,460px);min-height:48px;background:transparent;border:1px solid var(--line);color:var(--paper);font:16px var(--serif);padding:0 16px}
-.bsearch input:focus{outline:none;border-color:var(--amber)}
-.blist{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
-.blist li{border-bottom:1px solid var(--line)}
-.blist a{display:grid;grid-template-columns:110px 1fr auto;gap:6px 24px;align-items:baseline;padding:22px 0;transition:padding .35s,color .35s}
-.blist a:hover{padding-left:10px;color:var(--amber)}
-.blist time{font:400 14px/1.4 var(--latin);color:var(--dim);letter-spacing:.06em}
-.blist b{font:400 18px/1.5 var(--serif);word-break:keep-all}
+/* ── blog */
+.blog{padding:clamp(80px,10vw,140px) 0;background:var(--bg2);border-top:1px solid var(--line)}
+.blog .wrap{display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:clamp(30px,5vw,80px);align-items:start}
+.bl-side{position:sticky;top:calc(var(--hdr) + 30px)}
+.bl-side .count{font:500 clamp(90px,10vw,150px)/.9 var(--sans);letter-spacing:-.05em;color:var(--seal);margin-top:20px}
+.bl-side .count small{font:600 30px/1 var(--serif);color:var(--fg);margin-left:6px;letter-spacing:0}
+.bl-side p{color:var(--muted);margin-top:18px;font-size:15px;word-break:keep-all}
+.bsearch input{width:100%;min-height:52px;background:var(--bg);border:1px solid var(--line);color:var(--fg);font:16px var(--sans);padding:0 18px}
+.bsearch input:focus{outline:none;border-color:var(--fg)}
+.blist{margin-top:10px}
+.blist a{display:grid;grid-template-columns:96px 1fr auto;gap:2px 22px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.blist a:hover b{text-decoration:underline;text-underline-offset:4px}
+.blist time{font:400 14px/1.6 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums}
+.blist b{font:500 18px/1.55 var(--serif);word-break:keep-all}
 .blist small{grid-column:2;color:var(--muted);font-size:13px}
-.blist .ar{grid-row:1/3;grid-column:3;color:var(--amber)}
-.blist .new{display:inline-block;font:500 10px/1 var(--latin);letter-spacing:.16em;background:var(--seal);color:#f3dccf;padding:4px 6px;margin-right:10px;vertical-align:3px}
-.bmore{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.blist .ar{grid-row:1/3;grid-column:3;color:var(--dim)}
+.blist .new{display:inline-block;font:700 10px/1 var(--sans);color:#fff;background:var(--seal);padding:4px 6px;margin-right:10px;vertical-align:3px}
+.bmore{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .bempty{padding:30px 0;color:var(--muted)}
-@media (max-width:760px){.blist a{grid-template-columns:1fr auto}.blist time,.blist b,.blist small{grid-column:1}.blist .ar{grid-row:1/4;grid-column:2}.vrail{grid-auto-columns:84vw}}
 
-/* online */
-.online{padding:clamp(90px,11vw,160px) var(--pad);border-top:1px solid var(--line)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 clamp(24px,4vw,60px);margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--line)}
-.links a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .35s,color .35s}
-.links a:hover{padding-left:10px;color:var(--amber)}
-.pf{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t,#fff);font:600 14px/1 system-ui,sans-serif}
-.lt b{display:block;font:400 21px/1.3 var(--serif)}
-.lt small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.ar{font-size:20px;color:var(--amber)}
-.share{margin-top:30px;color:var(--muted);font-size:14px}
-.share b{color:var(--paper);font-weight:400;margin-left:8px}
-.sns{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
-.sns a{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;font:600 11px/1 system-ui,sans-serif;color:var(--muted)}
-.sns a:hover{border-color:var(--amber);color:var(--amber)}
+/* ── visit */
+.visit{padding:clamp(80px,10vw,140px) 0 0}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,70px)}
+.visit .title{margin-top:18px}
+.vaddr{font:500 clamp(20px,1.8vw,24px)/1.5 var(--serif);margin-top:26px;word-break:keep-all}
+.facts{margin-top:26px;border-top:2px solid var(--fg)}
+.facts div{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{color:var(--dim);font-size:14px}
+.facts dd small{display:block;color:var(--muted);font-size:13px}
+.visit .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.map{position:relative;min-height:460px;border:1px solid var(--line);overflow:hidden;background:var(--bg3)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html[data-theme=night] .map iframe{filter:grayscale(.8) invert(.9) hue-rotate(180deg) brightness(.95) contrast(.9)}
+.map .pin{position:absolute;left:16px;top:16px;background:var(--bg);border:1px solid var(--line);padding:12px 16px;font-size:13px;line-height:1.5;max-width:260px}
+.map .pin b{display:block;font:600 16px/1.3 var(--serif)}
 
-footer{padding:56px var(--pad) 40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
-footer .flogo{display:flex;align-items:flex-end;gap:16px}
-footer .flogo b{font:400 54px/1 var(--brush)}
-footer .fine{font-size:12px;color:var(--dim);line-height:1.9;text-align:right}
-footer .fine a{color:var(--muted)}
-footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:20px}
+/* ── call band */
+.call{margin-top:clamp(70px,9vw,120px);background:#0c0b0a;color:#efe6d4}
+html[data-theme=day] .call{background:#1e1913}
+.call .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:clamp(30px,4vw,48px)}
+.call .lead{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.call .lead span{font:500 20px/1 var(--serif);padding-right:22px;border-right:1px solid rgba(239,230,212,.25)}
+.call .tel{font:500 clamp(36px,4.6vw,60px)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.call .tel:hover{color:#c99a5b}
+.call nav{display:flex;flex-wrap:wrap;gap:8px}
+.call nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(239,230,212,.25);font-size:14px}
+.call nav a:hover{border-color:#efe6d4}
 
-.fab{position:fixed;right:18px;bottom:18px;z-index:25;display:none;gap:8px}
-.fab a{display:grid;place-items:center;height:52px;padding:0 20px;background:var(--amber);color:var(--ink);font-size:14px;letter-spacing:.06em;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.fab a.ghost{background:rgba(12,11,10,.9);color:var(--paper);border:1px solid var(--line)}
+footer{background:#0c0b0a;color:#8f8676;border-top:1px solid rgba(239,230,212,.12)}
+html[data-theme=day] footer{background:#1e1913}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px 40px;font-size:12px;line-height:1.8}
+footer b{font:400 24px/1 var(--brush);color:#efe6d4;margin-right:12px}
 
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+.fab{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px}
+.fab a{flex:1;display:grid;place-items:center;height:52px;font-weight:500;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fab a:first-child{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+.fab a:last-child{background:var(--seal);color:#fff}
+
+.lb{position:fixed;inset:0;z-index:90;background:rgba(10,8,6,.94);display:grid;place-items:center;padding:56px 16px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:min(720px,94vw);max-height:86vh;width:auto;height:auto;object-fit:contain;background:#fff}
+.lb button{position:absolute;color:#fff;font-size:30px;width:56px;height:56px}
+.lb .x{top:10px;right:10px}.lb .pv{left:6px;top:50%}.lb .nx{right:6px;top:50%}
+
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.rv-in.in{opacity:1;transform:none}
 
 @media (max-width:1100px){
   .nav{display:none}.burger{display:block}
-  .intro,.visit{grid-template-columns:1fr}
-  .map{min-height:440px}
-  .course-cards{grid-template-columns:1fr}
-  .keys{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hdr .tools>.theme{display:none}
+  .course .wrap{grid-template-columns:1fr}.vlabel{writing-mode:horizontal-tb;letter-spacing:.06em}
+  .course-photo{aspect-ratio:16/10}
+  .reviews .wrap,.blog .wrap,.visit .wrap{grid-template-columns:1fr}
+  .rv-side,.bl-side{position:static}
+  .drinks{grid-template-columns:1fr}.drinks figure{min-height:300px}
 }
 @media (max-width:760px){
-  :root{--hdr:64px}
-  .brand span,.tools>.cta{display:none}
-  .hero{min-height:680px}
-  .hero::before{background:linear-gradient(0deg,var(--ink) 6%,rgba(12,11,10,.84) 40%,rgba(12,11,10,.25) 72%,rgba(12,11,10,.55))}
-  .slide:nth-child(1) img{object-position:70% 50%}
-  .hero-in{grid-template-columns:1fr;align-content:end;padding-bottom:170px;gap:16px}
-  .vlogo{writing-mode:horizontal-tb;font-size:70px;display:flex;align-items:center;gap:14px}
-  .vlogo .seal{position:static;width:28px;height:28px;font-size:10px}
-  .hero h1{font-size:27px;margin-top:18px}
-  .hero .label{font-size:11px;letter-spacing:.24em}
-  .hero .btns .cta{flex:1 1 140px}
-  .hero-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-foot div{padding:12px 16px!important;font-size:13px;border-bottom:1px solid var(--line)}
-  .hero-foot div:nth-child(2){border-right:0}
-  .dots{display:none}
-  .rail{grid-auto-columns:78vw}
-  .oshi-head{grid-template-columns:1fr}.oshi-v{display:none}
+  :root{--hdr:62px}
+  .brand span,.hdr .btn{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-media{order:-1;aspect-ratio:4/5}
+  .hero-side{border-right:0;padding-top:32px}
+  .hero-side h1{font-size:72px}
+  .chef{min-height:620px;align-items:end}
+  .chef::before{background:linear-gradient(0deg,var(--bg) 38%,transparent 80%)}
+  .chef .wrap{padding-bottom:40px}
+  .sheets{grid-template-columns:1fr;gap:28px}
+  .sheet:nth-child(n){margin-top:0}
   .board{grid-template-columns:1fr}
-  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .cats button{flex:none}
-  .sake::before{background:linear-gradient(0deg,rgba(12,11,10,.97) 34%,rgba(12,11,10,.55) 70%,rgba(12,11,10,.2))}
-  .sake{align-items:end;min-height:780px}
-  .sake-card{margin:0;padding:0 var(--pad) 70px}
-  .reserve .rbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32;z-index:-1;filter:saturate(.8)}
-.reserve{isolation:isolate}
-.reserve::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--char) 0%,rgba(22,19,15,.55) 30%,rgba(22,19,15,.55) 70%,var(--char) 100%)}
-.reserve .vword{display:none}
-  .actions .cta{flex:1 1 140px}
-  .route{grid-template-columns:1fr}
-  .route div{padding:22px var(--pad)!important}
-  .facts div{grid-template-columns:78px 1fr}
-  footer{grid-template-columns:1fr;padding-bottom:100px}footer .fine{text-align:left}
-  .fab{display:flex;left:12px;right:12px;bottom:12px}
-  .fab a{flex:1}
+  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none}
+  .dl{grid-template-columns:1fr}
+  .caps{columns:1}
+  .blist a{grid-template-columns:1fr auto}.blist time,.blist b,.blist small{grid-column:1}.blist .ar{grid-row:1/4;grid-column:2}
+  .map{min-height:360px}
+  .call .lead span{display:none}
+  footer .wrap{padding-bottom:90px}
+  .fab{display:flex}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .vlogo,.hero-copy,.rv{opacity:1;transform:none}.rain{display:none}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv-in{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="hdr" id="hdr">
-  <a class="brand" href="#top" aria-label="청우 홈"><b>青雨</b><span>CHEONGWOO</span></a>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="brand" href="#top" aria-label="청우 처음으로"><b>青雨</b><span>청우</span></a>
   <nav class="nav" aria-label="주 메뉴">
-    <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#reviews" data-i="n7">후기</a><a href="#blog" data-i="n8">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
+    <a href="#course" data-i="n1">코스</a><a href="#boards" data-i="n2">메뉴판</a><a href="#drinks" data-i="n3">주류</a>
+    <a href="#reviews" data-i="n4">후기</a><a href="#blog" data-i="n5">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
   </nav>
   <div class="tools">
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false">JP</button>
-    </div>
-    <a class="cta" href="tel:0517433448" data-i="call">전화 예약</a>
-    <button class="burger" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    <div class="theme" role="group" aria-label="화면 모드"><button type="button" data-theme-set="day" data-i="tDay">주간</button><button type="button" data-theme-set="night" data-i="tNight">야간</button></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="ja" aria-pressed="false">JP</button></div>
+    <a class="btn" href="tel:0517433448" data-i="call">전화 예약</a>
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
   </div>
-</header>
+</div></header>
 <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
-  <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#reviews" data-i="n7">후기</a><a href="#blog" data-i="n8">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
-  <a class="tel" href="tel:0517433448">☎ 051-743-3448</a>
+  <a href="#course" data-i="n1">코스</a><a href="#boards" data-i="n2">메뉴판</a><a href="#drinks" data-i="n3">주류</a>
+  <a href="#reviews" data-i="n4">후기</a><a href="#blog" data-i="n5">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
+  <div class="theme" role="group" aria-label="화면 모드"><button type="button" data-theme-set="day" data-i="tDay">주간</button><button type="button" data-theme-set="night" data-i="tNight">야간</button></div>
 </nav>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
-  <div class="slides" id="slides">
-    <div class="slide on" data-dur="10000"><video src="video/hero.mp4" poster="img/ai-hero.webp" muted playsinline preload="auto" aria-label="모둠사시미 영상"></video></div>
-    <div class="slide"><img src="img/ai-counter.webp" alt="등불 아래 원목 카운터석" loading="lazy"></div>
-    <div class="slide"><img src="img/ai-entrance.webp" alt="노렌이 걸린 골목 입구" loading="lazy" style="object-position:50% 45%"></div>
-    <div class="slide"><img src="img/ai-chef.webp" alt="참치를 써는 셰프의 손" loading="lazy"></div>
-  </div>
-  <div class="rain" aria-hidden="true"></div>
-  <div class="hero-in">
-    <div class="vlogo" aria-hidden="true">青雨<span class="seal">靑雨</span></div>
-    <div class="hero-copy">
-      <p class="label">Haeundae · Sashimi Izakaya</p>
-      <h1 id="h1" data-i="h1">해운대 골목 2층, 노렌 너머<br><em>도톰하게 써 낸</em> 사시미와 한&nbsp;잔.</h1>
-      <p class="body" data-i="hero">오너 셰프가 그날의 생선을 큼직하게 썰어 내고, 정식은 한 접시씩 차례로 이어집니다. 조용히 이야기 나누기 좋은 해운대의 늦은 밤.</p>
-      <div class="btns">
-        <a class="cta fill" href="tel:0517433448"><span data-i="call">전화 예약</span> <span aria-hidden="true">→</span></a>
-        <a class="cta" href="#oshinagaki" data-i="seeMenu">전체 메뉴 보기</a>
+  <div class="hero-side">
+    <div>
+      <h1 id="h1">청우<small>青雨</small></h1>
+      <p class="sub" data-i="sub">해운대 일본식 주점</p>
+      <span class="seal" aria-hidden="true">靑雨</span>
+    </div>
+    <div>
+      <div class="hero-info">
+        <span><b data-i="hDays">월–토</b> <span class="num">17:30 – 23:40</span> · <span data-i="hOff">일요일 휴무</span></span>
+        <span data-i="hAddr">해운대해변로209번길 8-12, 2층</span>
       </div>
+      <div class="btns"><a class="btn" href="tel:0517433448"><span data-i="call">전화 예약</span> <span class="num">051-743-3448</span></a></div>
     </div>
   </div>
-  <div class="dots" id="dots" aria-label="슬라이드"></div>
-  <div class="hero-foot">
-    <div><small>Open</small><span data-i="hours">월–토 17:30 – 23:40</span></div>
-    <div><small>Call</small><a href="tel:0517433448">051-743-3448</a></div>
-    <div><small>Signature</small><span data-i="hfSig">모둠사시미 2인 70,000</span></div>
-    <div><small>Access</small><span data-i="hfAcc">해운대역 7번 출구 도보 11분</span></div>
+  <div class="hero-media">
+    <video id="hv" src="video/hero.mp4" poster="img/ai-hero.webp" muted loop playsinline autoplay preload="auto" aria-label="모둠사시미 영상"></video>
+    <div class="vctl"><button type="button" id="vbtn" aria-label="영상 일시정지">❚❚</button><span class="vbar"><i id="vprog"></i></span></div>
   </div>
 </section>
 
-<section class="intro" id="intro">
-  <figure class="intro-photo rv"><img src="img/ai-chef.webp" alt="참치를 써는 셰프의 손" loading="lazy"></figure>
-  <div class="rv">
-    <p class="label">The Owner Chef</p>
-    <h2 class="h2" data-i="inH">조용한 감성의<br>큼직한 사시미집</h2>
-    <p class="quote" data-i="inQ">생선은 씹는 맛이 살아 있도록 도톰하게. 정식은 서두르지 않고, 한 접시씩 차례로.</p>
-    <p class="body" data-i="inB">청우는 오너 셰프가 직접 요리하고 손님을 맞는 해운대의 일본식 주점입니다. 차가운 사시미에서 따뜻한 전복과 생선구이, 바삭한 튀김과 마지막 식사까지 — 한 끼가 하나의 흐름처럼 이어집니다. 너무 시끄럽지 않아 데이트와 오랜 친구와의 자리로 찾는 분이 많습니다.</p>
-    <div class="keys">
-      <div><b>17:30</b><span data-i="k1">월–토 오픈 · 일요일 휴무</span></div>
-      <div><b data-i="k2b">콜키지 무료</b><span data-i="k2">좋아하는 술을 가져오세요</span></div>
-      <div><b data-i="k3b">단체석</b><span data-i="k3">바 테이블 · 단체 가능</span></div>
-      <div><b data-i="k4b">주차</b><span data-i="k4">건물 앞 주차 가능</span></div>
-    </div>
-  </div>
+<section class="chef" aria-labelledby="chefH">
+  <img src="img/ai-chef.webp" alt="참치를 써는 셰프의 손" loading="lazy">
+  <div class="wrap"><div class="chef-copy rv-in">
+    <p class="kicker" data-i="kChef">오너 셰프</p>
+    <h2 class="title" id="chefH" data-i="chefH">도톰하게 썬 사시미.<br>한 접시씩 이어지는 정식.</h2>
+    <p data-i="chefP">청우는 오너 셰프가 직접 생선을 손질하고 손님을 맞는 2층의 작은 주점입니다. 정식은 한 번에 차리지 않고, 오토시부터 국물까지 한 접시씩 차례로 냅니다. 조용히 이야기 나누기 좋은 해운대의 늦은 저녁.</p>
+    <ul><li data-i="c1">콜키지 무료</li><li data-i="c2">단체석 · 바 테이블</li><li data-i="c3">건물 앞 주차</li></ul>
+  </div></div>
 </section>
 
 <section class="course" id="course" aria-labelledby="courseH">
-  <div class="course-head rv">
-    <div><p class="label">Course</p><h2 class="h2" id="courseH" data-i="cH">한 상이 아닌,<br>한 접시씩 이어지는 코스</h2></div>
-    <p class="body" style="margin:0;max-width:30em" data-i="cB">처음 오셨다면 청우정식을 권합니다. 셰프에게 맡기는 오마카세, 스시 위주의 초밥코스도 준비되어 있습니다.</p>
-  </div>
-  <div class="course-cards">
-    <article class="cc rv"><p class="k">Omakase</p><h3 data-i="c1">오마카세</h3><p class="p">100,000<small data-i="won">원</small></p><p data-i="c1p">그날 가장 좋은 재료로 셰프가 구성하는 맡김 코스.</p></article>
-    <article class="cc feat rv"><span class="badge" data-i="best">추천</span><p class="k">Cheongwoo Set</p><h3 data-i="c2">청우정식</h3><p class="p">70,000<small data-i="won">원</small></p><p data-i="c2p">오토시 · 생선회 · 초밥 · 구이 · 튀김 · 국물이 차례로 이어지는 청우의 대표 구성.</p></article>
-    <article class="cc rv"><p class="k">Sushi Course</p><h3 data-i="c3">초밥코스</h3><p class="p">60,000<small data-i="won">원</small></p><p data-i="c3p">셰프가 한 점씩 쥐어 내는 스시 코스. 스시 카운터에서만 주문 가능합니다.</p></article>
-  </div>
-  <div class="rv">
-    <div class="flow" aria-label="청우정식 흐름">
-      <span data-i="f1">오토시</span><span data-i="f2">생선회</span><span data-i="f3">초밥</span><span data-i="f4">구이</span><span data-i="f5">튀김</span><span data-i="f6">국물</span>
+  <div class="wrap">
+    <h2 class="vlabel" id="courseH" data-i="vCourse">코스</h2>
+    <div class="rv-in">
+      <ol class="plist">
+        <li><h3 data-i="o1">오마카세</h3><span class="dots"></span><span class="p">100,000<small data-i="won">원</small></span><p class="d" data-i="o1d">그날의 재료로 셰프가 구성하는 맡김 코스</p></li>
+        <li><h3><span data-i="o2">청우정식</span><span class="tag" data-i="pick">대표</span></h3><span class="dots"></span><span class="p">70,000<small data-i="won">원</small></span><p class="d" data-i="o2d">오토시 · 생선회 · 초밥 · 구이 · 튀김 · 국물</p></li>
+        <li><h3 data-i="o3">초밥코스</h3><span class="dots"></span><span class="p">60,000<small data-i="won">원</small></span><p class="d" data-i="o3d">스시 카운터에서만 주문 가능</p></li>
+      </ol>
+      <div class="sashimi-row"><h3 data-i="sash">모둠사시미</h3><span>2<span data-i="ppl">인</span><b>70,000</b></span><span>3<span data-i="ppl">인</span><b>95,000</b></span><span>4<span data-i="ppl">인</span><b>130,000</b></span></div>
+      <p class="flow" data-i="flow"><b>처음이라면 청우정식.</b> 메뉴판 기준 가격이며, 계절 메뉴와 오늘의 구이·국물은 시가입니다.</p>
     </div>
-    <p class="flow-note" data-i="flowN">* 매장 메뉴판 기준 청우정식 구성이며, 그날의 재료에 따라 내용이 달라집니다.</p>
+    <figure class="course-photo rv-in"><img src="img/ai-sashimi.webp" alt="모둠사시미" loading="lazy"><figcaption data-i="imgNote">이미지 연출 컷</figcaption></figure>
   </div>
 </section>
 
-<section class="sig" id="signature" aria-labelledby="sigH">
-  <div class="sig-head rv">
-    <div><p class="label">Signature</p><h2 class="h2" id="sigH" data-i="sH">청우를 대표하는 접시</h2></div>
-    <a class="cta" href="#oshinagaki" data-i="seeMenu">전체 메뉴 보기</a>
-  </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="대표 메뉴">
-    <article class="dish"><div class="ph"><img src="img/ai-sashimi.webp" alt="모둠사시미" loading="lazy"></div>
-      <div class="dish-meta"><h3 data-i="d1">모둠사시미 (2인)</h3><span class="price">70,000</span></div>
-      <p data-i="d1p">도톰하게 썰어낸 여러 생선. 식감이 확실한 청우의 기본. 3인 95,000 · 4인 130,000</p></article>
-    <article class="dish"><div class="ph"><img src="img/ai-sushi.webp" alt="모둠초밥" loading="lazy"></div>
-      <div class="dish-meta"><h3 data-i="d2">청우 모둠초밥 (12pc)</h3><span class="price">35,000</span></div>
-      <p data-i="d2p">셰프가 한 점씩 쥐어 내는 열두 점의 초밥.</p></article>
-    <article class="dish"><div class="ph"><img src="img/ai-hero.webp" alt="혼마구로타다끼" loading="lazy" style="object-position:70% 50%"></div>
-      <div class="dish-meta"><h3 data-i="d3">혼마구로타다끼</h3><span class="price">40,000</span></div>
-      <p data-i="d3p">겉만 살짝 익힌 참다랑어 타다끼.</p></article>
-    <article class="dish"><div class="ph"><img src="img/ai-samchi.webp" alt="생선구이" loading="lazy"></div>
-      <div class="dish-meta"><h3 data-i="d4">메로된장구이</h3><span class="price">28,000</span></div>
-      <p data-i="d4p">된장에 재워 구운 메로. 도미머리소금구이(25,000)도 함께 사랑받습니다.</p></article>
-  </div>
-  <div class="rail-nav"><button type="button" id="prev" aria-label="이전">←</button><button type="button" id="next" aria-label="다음">→</button></div>
-</section>
-
-<section class="oshi" id="oshinagaki" aria-labelledby="oshiH">
-  <div class="oshi-head rv">
-    <div><p class="label">Oshinagaki · Full Menu</p><h2 class="h2" id="oshiH" data-i="oH">전체 메뉴</h2>
-      <p class="body" data-i="oB">사시미부터 고노와다, 구이와 튀김, 따뜻한 요리까지. 메뉴와 가격은 운영 상황에 따라 달라질 수 있습니다.</p></div>
-    <div class="oshi-v" aria-hidden="true">御品書</div>
-  </div>
-  <div class="cats rv" role="tablist" id="cats"></div>
-  <div class="board" id="board" role="tabpanel"></div>
-  <div class="oshi-foot"><span data-i="oF1">단위: 원 · 매장 메뉴판 기준 · <button type="button" class="linkbtn" id="boardBtn">메뉴판 원본 보기</button></span><span data-i="oF2">알레르기·재료 문의는 셰프에게 편하게 말씀해 주세요.</span></div>
-</section>
-
-<section class="sake" id="sake" aria-labelledby="sakeH">
-  <div class="bg"><img src="img/ai-sake.webp" alt="술잔과 술병" loading="lazy"></div>
-  <div class="sake-card rv">
-    <p class="label">Drinks &amp; Corkage</p>
-    <h2 class="h2" id="sakeH" data-i="skH">사시미 한 점에<br>어울리는 한 잔</h2>
-    <p class="body" data-i="skB">화요·일품진로 같은 프리미엄 소주부터 백년의 고독·만쟁 등 일본 소주, 에비스 생맥주와 산토리 하이볼까지. 사시미와 구이에 맞는 한 잔을 셰프에게 물어보세요.</p>
-    <div class="corkage"><b data-i="ckB">콜키지 무료</b><span data-i="ck">아끼는 술이 있다면 가져오세요. 청우는 콜키지를 받지 않습니다.</span></div>
-  </div>
-</section>
-
-<section class="gal" id="gallery" aria-labelledby="galH">
-  <div class="gal-head rv">
-    <div><p class="label">Gallery</p><h2 class="h2" id="galH" data-i="gH">청우의 밤</h2></div>
-    <div class="filters" id="filters"></div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <p class="note-ai" id="galNote" data-i="gN">* 메뉴판은 매장 등록본(2024.11)이며, 그 외 사진은 분위기 표현용 이미지입니다. 최신 매장 사진으로 교체 예정입니다.</p>
-</section>
-
-<section class="reserve" id="reserve" aria-labelledby="resH">
-  <video class="rbg" src="video/rain.mp4" poster="img/ai-entrance.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-  <span class="vword" aria-hidden="true">予約</span>
-  <div class="rv">
-    <p class="label">Reservation</p>
-    <h2 class="h2" id="resH" data-i="rH">오늘 밤, 청우의 자리</h2>
-    <p class="body" data-i="rB">카운터와 단체석 모두 예약 가능합니다. 오마카세·단체 방문은 하루 전 예약을 권해 드립니다.</p>
-    <a class="bignum" href="tel:0517433448">051 · 743 · 3448</a>
-    <div class="actions">
-      <a class="cta fill" href="tel:0517433448" data-i="call">전화 예약</a>
-      <a class="cta" href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener" data-i="naverP">네이버 플레이스 ↗</a>
-      <a class="cta" href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener" data-i="kakao">카카오맵에서 보기 ↗</a>
+<section class="boards" id="boards" aria-labelledby="boardsH">
+  <div class="wrap">
+    <div class="boards-head rv-in">
+      <div><p class="kicker" data-i="kBoard">메뉴판</p><h2 class="title" id="boardsH" data-i="boardsH">가게에 놓인 메뉴판 그대로</h2></div>
+      <p data-i="boardsP">매장 등록 메뉴판 · 2024년 11월 · 눌러서 크게 보기</p>
     </div>
-    <div class="badges"><span data-i="b1">월–토 17:30 – 23:40</span><span data-i="b2">콜키지 무료</span><span data-i="b3">단체석</span><span data-i="b4">건물 앞 주차</span></div>
-  </div>
-</section>
-
-<section class="visit" id="visit" aria-labelledby="visitH">
-  <div class="visit-info rv">
-    <p class="label">Find Us</p>
-    <h2 class="h2" id="visitH" data-i="vH">오시는 길</h2>
-    <address data-i="addr">부산 해운대구 <span style="white-space:nowrap">해운대해변로209번길 8-12,</span> 2층<br><small style="font-size:14px;color:var(--muted)">(우) 48093 · 우동</small></address>
-    <dl class="facts">
-      <div><dt>Hours</dt><dd data-i="vHours">월–토 17:30 – 23:40<small>매주 일요일 휴무 · 공휴일 영업은 전화로 확인해 주세요</small></dd></div>
-      <div><dt>Call</dt><dd><a href="tel:0517433448">051-743-3448</a></dd></div>
-      <div><dt>Subway</dt><dd data-i="vSub">2호선 해운대역 7번 출구<small>약 690m · 도보 약 11분</small></dd></div>
-      <div><dt>Parking</dt><dd data-i="vPark">건물 앞 주차 가능<small>자리가 한정되어 있어 방문 전 문의를 권합니다</small></dd></div>
-    </dl>
-    <div class="actions">
-      <a class="cta fill" href="https://map.kakao.com/link/to/27588365" target="_blank" rel="noopener" data-i="route">길찾기 ↗</a>
-      <a class="cta" href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener">카카오맵 ↗</a>
-      <a class="cta" href="https://m.place.naver.com/restaurant/37427301/location" target="_blank" rel="noopener">네이버지도 ↗</a>
+    <div class="sheets">
+      <figure class="sheet" data-lb="0"><img src="img/menu-1.webp" alt="메뉴판 1: 코스, 모둠사시미, 모둠초밥, 전채요리" loading="lazy"><figcaption><span data-i="s1">코스 · 사시미 · 전채</span><span>1/3</span></figcaption></figure>
+      <figure class="sheet" data-lb="1"><img src="img/menu-2.webp" alt="메뉴판 2: 일품요리, 튀김, 구이요리, 국물요리" loading="lazy"><figcaption><span data-i="s2">일품 · 튀김 · 구이 · 국물</span><span>2/3</span></figcaption></figure>
+      <figure class="sheet" data-lb="2"><img src="img/menu-3.webp" alt="메뉴판 3: 주류" loading="lazy"><figcaption><span data-i="s3">주류</span><span>3/3</span></figcaption></figure>
+    </div>
+    <div class="textmenu">
+      <button type="button" class="btn" id="tmBtn" aria-expanded="false" aria-controls="tm" data-i="tmBtn">글자로 크게 보기</button>
+      <div class="tm" id="tm" hidden><div class="cats" role="tablist" id="cats"></div><div class="board" id="board" role="tabpanel"></div></div>
     </div>
   </div>
-  <div class="map">
-    <iframe title="청우 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EB%B3%80%EB%A1%9C209%EB%B2%88%EA%B8%B8%208-12&amp;z=17&amp;hl=ko&amp;output=embed"></iframe>
-    <div class="pin"><b>青雨</b><p data-i="pin">해운대해수욕장 북쪽 골목, 건물 2층. 노렌과 등불을 찾아 주세요.</p></div>
+</section>
+
+<section class="drinks" id="drinks" aria-labelledby="drH">
+  <div class="drinks-copy rv-in">
+    <div class="row"><span data-i="kDrink">주류</span><h2 class="big" id="drH" data-i="drH">콜키지 무료</h2></div>
+    <p data-i="drP">아끼는 술이 있다면 가져오세요. 청우는 콜키지를 받지 않습니다. 매장에는 프리미엄 소주와 일본 소주, 생맥주를 갖췄습니다.</p>
+    <div class="dl">
+      <div><span>화요 25 · 41 · 53</span><b>35,000~</b></div>
+      <div><span>일품진로 · 오크젠</span><b>35,000</b></div>
+      <div><span data-i="dr1">백년의 고독 (보리)</span><b>300,000</b></div>
+      <div><span data-i="dr2">만쟁 (고구마)</span><b>150,000</b></div>
+      <div><span data-i="dr3">에비스 생맥주</span><b>10,000</b></div>
+      <div><span data-i="dr4">산토리 하이볼</span><b>10,000</b></div>
+    </div>
+  </div>
+  <figure><img src="img/ai-sake.webp" alt="술병과 술잔" loading="lazy"></figure>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="rvH">
+  <div class="wrap">
+    <aside class="rv-side rv-in">
+      <p class="kicker" data-i="kRv">손님 후기</p>
+      <h2 class="title" id="rvH" data-i="rvH">카카오맵에 남긴<br>실제 후기</h2>
+      <div class="score"><b class="num">4.3</b><div><i aria-label="별점 4.3">★★★★☆</i><small data-i="rvCnt">후기 29개 · 2026.12 기준</small></div></div>
+      <div class="bars" aria-label="많이 언급된 장점">
+        <div><span data-i="b1">맛</span><s><i style="width:100%"></i></s><span class="num">11</span></div>
+        <div><span data-i="b2">분위기</span><s><i style="width:73%"></i></s><span class="num">8</span></div>
+        <div><span data-i="b3">친절</span><s><i style="width:64%"></i></s><span class="num">7</span></div>
+      </div>
+      <a class="link" href="https://place.map.kakao.com/27588365#comment" target="_blank" rel="noopener" data-i="rvAll">카카오맵에서 후기 원문 보기 ↗</a><br>
+      <a class="link" style="margin-top:14px" href="https://m.place.naver.com/restaurant/37427301/review/visitor" target="_blank" rel="noopener" data-i="rvNaver">네이버 방문자 리뷰 ↗</a>
+    </aside>
+    <div>
+      <div class="caps" id="caps"></div>
+      <p class="rv-note" data-i="rvNote">* 카카오맵 공개 후기 화면을 그대로 옮겼습니다. 작성자 프로필 사진은 가렸습니다.</p>
+    </div>
   </div>
 </section>
-<div class="route">
-  <div><small>Subway</small><b data-i="r1">해운대역 7번 출구</b><span data-i="r1s">7번 출구에서 약 690m, 도보 약 11분.</span></div>
-  <div><small>Beach</small><b data-i="r2">해운대해수욕장에서</b><span data-i="r2s">해변 산책 후 골목 안쪽으로 몇 걸음. 바다를 걷고 들르기 좋은 거리.</span></div>
-  <div><small>Car</small><b data-i="r3">자가용</b><span data-i="r3s">건물 앞 주차 가능. 주말 저녁에는 미리 전화로 확인해 주세요.</span></div>
-</div>
+
+<section class="blog" id="blog" aria-labelledby="blH">
+  <div class="wrap">
+    <aside class="bl-side rv-in">
+      <p class="kicker" data-i="kBl">블로그 후기</p>
+      <p class="count"><span id="bCount" class="num">49</span><small data-i="pieces">편</small></p>
+      <h2 class="title" id="blH" style="font-size:clamp(22px,2vw,28px);margin-top:14px" data-i="blH">다녀간 분들이 쓴 이야기</h2>
+      <p data-i="blP">네이버 블로그에 올라온 청우 방문기입니다. 제목을 누르면 원문으로 이동합니다.</p>
+    </aside>
+    <div>
+      <div class="bsearch"><input id="bq" type="search" placeholder="찾아보기 — 정식, 메로, 데이트, 오마카세" aria-label="블로그 글 검색"></div>
+      <ol class="blist" id="blist"></ol>
+      <div class="bmore"><button type="button" class="btn ghost" id="bMore" data-i="bMore">더 보기</button>
+        <a class="btn ghost" href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener" data-i="bAll">네이버에서 전체 보기 ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="vsH">
+  <div class="wrap">
+    <div class="rv-in">
+      <p class="kicker" data-i="kVs">오시는 길</p>
+      <h2 class="title" id="vsH" data-i="vsH">해운대해수욕장 근처,<br>건물 2층</h2>
+      <p class="vaddr" data-i="vAddr">부산 해운대구 해운대해변로209번길 8-12, 2층</p>
+      <dl class="facts">
+        <div><dt data-i="fH">영업</dt><dd data-i="fHd">월–토 17:30 – 23:40<small>일요일 휴무 · 공휴일은 전화로 확인해 주세요</small></dd></div>
+        <div><dt data-i="fT">전화</dt><dd><a class="num" href="tel:0517433448">051-743-3448</a></dd></div>
+        <div><dt data-i="fS">지하철</dt><dd data-i="fSd">2호선 해운대역 7번 출구<small>약 690m · 도보 약 11분</small></dd></div>
+        <div><dt data-i="fP">주차</dt><dd data-i="fPd">건물 앞 주차 가능<small>자리가 한정되어 방문 전 문의를 권합니다</small></dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn" href="https://map.kakao.com/link/to/27588365" target="_blank" rel="noopener" data-i="route">카카오맵 길찾기 ↗</a>
+        <a class="btn ghost" href="https://m.place.naver.com/restaurant/37427301/location" target="_blank" rel="noopener" data-i="nmap">네이버 지도 ↗</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="청우 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EB%B3%80%EB%A1%9C209%EB%B2%88%EA%B8%B8%208-12&amp;z=17&amp;hl=ko&amp;output=embed"></iframe>
+      <div class="pin"><b>청우 青雨</b><span data-i="pin">건물 2층 · 해운대해수욕장 도보권</span></div>
+    </div>
+  </div>
+  <div class="call"><div class="wrap">
+    <div class="lead"><span data-i="callL">전화 예약</span><a class="tel" href="tel:0517433448">051-743-3448</a></div>
+    <nav aria-label="외부 채널">
+      <a href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener" data-i="ch1">네이버 플레이스</a>
+      <a href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener" data-i="ch2">카카오맵</a>
+      <a href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%B2%AD%EC%9A%B0/" target="_blank" rel="noopener" id="igLink">#해운대청우</a>
+    </nav>
+  </div></div>
+</section>
 </main>
 
-<section class="voices" id="reviews" aria-labelledby="vH">
-  <div class="voices-head rv">
-    <div><p class="label">Guest Reviews</p><h2 class="h2" id="vH" data-i="vRH">손님들이 남긴 한마디</h2></div>
-    <a class="score" href="https://place.map.kakao.com/27588365#comment" target="_blank" rel="noopener"><b>4.3</b><span><i aria-hidden="true">★★★★☆</i><small data-i="vS">카카오맵 평점 · 후기 29개 (2026.12 기준)</small></span></a>
-  </div>
-  <div class="vrail" id="vrail" tabindex="0" aria-label="방문 후기"></div>
-  <p class="vnote" data-i="vN">* 카카오맵에 공개된 방문 후기에서 일부 문장을 옮겼습니다. 전체 후기는 카카오맵·네이버 플레이스에서 확인하세요.</p>
-</section>
-
-<section class="blog" id="blog" aria-labelledby="bH">
-  <div class="blog-head rv">
-    <div><p class="label">Blog</p><h2 class="h2" id="bH" data-i="bH">블로그에 소개된 청우</h2>
-    <p class="body" data-i="bB">직접 다녀온 분들이 남긴 블로그 글 모음입니다. 제목을 누르면 원문으로 이동합니다.</p></div>
-    <div class="bstat"><b id="bCount">49</b><span data-i="bSt">편의 블로그 후기</span></div>
-  </div>
-  <div class="bsearch rv"><input id="bq" type="search" placeholder="키워드로 찾기 (예: 정식, 메로, 데이트)" aria-label="블로그 글 검색"></div>
-  <ol class="blist" id="blist"></ol>
-  <div class="bmore"><button type="button" class="cta" id="bMore" data-i="bMore">더 보기</button>
-  <a class="cta" href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener" data-i="bAll">네이버에서 전체 보기 ↗</a></div>
-</section>
-
-<section class="online" id="online" aria-labelledby="onH">
-  <div class="online-head rv">
-    <p class="label">Reviews &amp; Social</p>
-    <h2 class="h2" id="onH" data-i="onH">청우를 다녀간 분들의 이야기</h2>
-    <p class="body" data-i="onB">네이버 플레이스와 카카오맵의 방문 후기, 블로그 리뷰, 인스타그램 사진에서 청우의 요즘 모습을 확인하세요.</p>
-  </div>
-  <ul class="links">
-    <li class="rv"><a href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">N</span><span class="lt"><b data-i="l1">네이버 플레이스</b><small data-i="l1s">영업 정보 · 메뉴 · 예약 · 길찾기</small></span><span class="ar">↗</span></a></li>
-    <li class="rv"><a href="https://m.place.naver.com/restaurant/37427301/review/visitor" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">N</span><span class="lt"><b data-i="l2">네이버 방문자 리뷰</b><small data-i="l2s">영수증 인증 후기와 사진</small></span><span class="ar">↗</span></a></li>
-    <li class="rv"><a href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener"><span class="pf" style="--c:#03c75a">B</span><span class="lt"><b data-i="l3">블로그 후기</b><small data-i="l3s">청우정식·모둠사시미 방문기</small></span><span class="ar">↗</span></a></li>
-    <li class="rv"><a href="https://place.map.kakao.com/27588365#comment" target="_blank" rel="noopener"><span class="pf" style="--c:#fee500;--t:#191919">K</span><span class="lt"><b data-i="l4">카카오맵 후기</b><small data-i="l4s">별점과 방문 후기</small></span><span class="ar">↗</span></a></li>
-    <li class="rv"><a href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%B2%AD%EC%9A%B0/" target="_blank" rel="noopener" id="igLink"><span class="pf" style="--c:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">IG</span><span class="lt"><b id="igName">#해운대청우</b><small data-i="l5s">인스타그램에 올라온 청우의 사진</small></span><span class="ar">↗</span></a></li>
-  </ul>
-  <p class="share rv"><span data-i="tag">방문 사진을 올릴 때</span> <b>#해운대청우 #청우이자카야</b></p>
-</section>
-
-<footer>
-  <div class="flogo"><b>青雨</b><span class="seal">靑雨</span></div>
-  <div class="fine">
-    <div>청우 · 부산 해운대구 해운대해변로209번길 8-12 2층</div>
-    <div><a href="tel:0517433448">051-743-3448</a> · <span data-i="hours">월–토 17:30 – 23:40</span> · <a href="#top" data-i="top">맨 위로 ↑</a></div>
-    <div class="sns"><a href="https://m.place.naver.com/restaurant/37427301/home" target="_blank" rel="noopener" aria-label="네이버 플레이스">N</a><a href="https://place.map.kakao.com/27588365" target="_blank" rel="noopener" aria-label="카카오맵">K</a><a href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener" aria-label="블로그 후기">B</a><a href="https://www.instagram.com/explore/tags/%ED%95%B4%EC%9A%B4%EB%8C%80%EC%B2%AD%EC%9A%B0/" target="_blank" rel="noopener" aria-label="인스타그램">IG</a></div>
-  </div>
-  <p class="credit">© Cheongwoo, Haeundae Busan. <span data-i="credit">메뉴·가격·영업시간은 네이버·카카오맵 등록 정보 기준(2026.12)이며 매장 사정에 따라 변경될 수 있습니다.</span></p>
-</footer>
-<div class="fab"><a class="ghost" href="#oshinagaki" data-i="fabMenu">메뉴</a><a href="tel:0517433448" data-i="call">전화 예약</a></div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기"><button class="x" type="button" aria-label="닫기">×</button><button class="pv" type="button" aria-label="이전">‹</button><img alt=""><button class="nx" type="button" aria-label="다음">›</button><p></p></div>
+<footer><div class="wrap">
+  <div><b>青雨</b><span data-i="foot">청우 · 부산 해운대구 해운대해변로209번길 8-12 2층 · 051-743-3448</span></div>
+  <div data-i="credit">메뉴·가격은 매장 메뉴판(2024.11), 영업시간은 네이버 플레이스 기준입니다. 음식·공간 사진 일부는 연출 이미지입니다.</div>
+</div></footer>
+<div class="fab"><a href="#boards" data-i="fabM">메뉴판</a><a href="tel:0517433448" data-i="call">전화 예약</a></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기"><button class="x" type="button" aria-label="닫기">×</button><button class="pv" type="button" aria-label="이전">‹</button><img alt=""><button class="nx" type="button" aria-label="다음">›</button></div>
 
 <script>
 {
   /* 공식 인스타그램 계정이 생기면 아이디만 넣으세요 (예: 'cheongwoo_haeundae') */
   const INSTAGRAM='';
-  /* ---------- data ---------- */
-  const MENU = [
+  const MENU=[
     {id:'course',ko:'코스',en:'Courses',ja:'コース',items:[
       ['오마카세','Omakase',100000,'셰프에게 맡기는 코스','best'],
       ['청우정식','Cheongwoo set',70000,'오토시 · 생선회 · 초밥 · 구이 · 튀김 · 국물','best'],
@@ -672,175 +547,107 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       ['소주 · 맥주','Soju · beer',6000,''],
       ['음료 (콜라 · 사이다 · 토닉 · 레몬 슬라이스)','Soft drinks',2000,'']]}
   ];
-  /* gallery: real photos are added here as img/real-*.jpg (src, category, caption, real:true) */
-  const GALLERY = [
-    {src:'img/menu-1.webp',c:'menu',t:'메뉴판 (2024.11) · 코스·사시미·초밥·전채',real:true},
-    {src:'img/menu-2.webp',c:'menu',t:'메뉴판 (2024.11) · 일품·튀김·구이·국물',real:true},
-    {src:'img/menu-3.webp',c:'menu',t:'메뉴판 (2024.11) · 주류',real:true},
-    {src:'img/ai-hero.webp',c:'food',t:'모둠사시미 (이미지)'},
-    {src:'img/ai-counter.webp',c:'space',t:'카운터 (이미지)'},
-    {src:'img/ai-sushi.webp',c:'food',t:'초밥 (이미지)'},
-    {src:'img/ai-tomato.webp',c:'food',t:'토마토 절임 (이미지)'},
-    {src:'img/ai-samchi.webp',c:'food',t:'생선구이 (이미지)'},
-    {src:'img/ai-sea.webp',c:'space',t:'해운대의 밤 (이미지)'},
-    {src:'img/ai-entrance.webp',c:'space',t:'노렌과 등불 (이미지)'},
-    {src:'img/ai-sashimi.webp',c:'food',t:'모둠사시미 (이미지)'},
-    {src:'img/ai-sake.webp',c:'space',t:'술잔 (이미지)'},
-    {src:'img/ai-chef.webp',c:'food',t:'셰프의 손 (이미지)'}
+  const BLOGS=[{"d": "2026-11-30", "a": "네이버 블로그", "t": "해운대선술집 조용하게 한잔하며 즐긴 청우 정식", "u": "https://blog.naver.com/k018684/224498326137"}, {"d": "2026-11-30", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 일식집 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224498467909"}, {"d": "2026-11-30", "a": "쟤로변해쓰!", "t": "해운대 이자카야 차가운 사시미부터 따뜻한 요리까지 이어진 청우", "u": "https://blog.naver.com/zerobene/224498321832"}, {"d": "2026-11-27", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 오랜만에 만난 친구와 사시미와 전복으로 여유롭게 식사한 청우", "u": "https://blog.naver.com/fkdlxls11/224495117861"}, {"d": "2026-11-27", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 기억에 남았던 청우", "u": "https://blog.naver.com/been9208/224495114441"}, {"d": "2026-11-23", "a": "Hi! 천고마비의 계절", "t": "조용한 저녁이 좋았던 해운대 청우 모듬 사시미 후기", "u": "https://blog.naver.com/jajeong11/224488951561"}, {"d": "2026-11-01", "a": "낭만곰의 오토워시 디테일링.", "t": "해운대 청우 이자카야｜비 오는 듯한 분위기, 두툼한 참치와 숙성회로 즐긴 2차", "u": "https://blog.naver.com/ldhbjh/224460285424"}, {"d": "2026-10-27", "a": "만두피's daily", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 인상적인 청우", "u": "https://blog.naver.com/manpujeog/224452244865"}, {"d": "2026-10-21", "a": "만두피's daily", "t": "해운대이자까야맛집 큼지막한 모듬 사시미와 찐 전복이 기억에 남은 청우", "u": "https://blog.naver.com/manpujeog/224445567626"}, {"d": "2026-10-14", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 친구와 조용히 사시미와 전복 즐긴 고급스러운 청우", "u": "https://blog.naver.com/fkdlxls11/224440687732"}, {"d": "2026-10-12", "a": "rlaskarn2597님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남는 청우", "u": "https://blog.naver.com/rlaskarn2597/224435193736"}, {"d": "2026-10-07", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대일식코스 한 점의 크기부터 달랐던 청우 정식", "u": "https://blog.naver.com/been9208/224433119250"}, {"d": "2026-10-05", "a": "니도맛있나? 나도 맛있다!", "t": "해운대 이자카야 천천히 코스처럼 즐긴 청우 정식", "u": "https://blog.naver.com/massida1/224431158407"}, {"d": "2026-09-30", "a": "haelyun282님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남은 청우", "u": "https://blog.naver.com/haelyun282/224424835417"}, {"d": "2026-09-29", "a": "갓생 살기 프로젝트", "t": "해운대 일본식선술집 차분하게 코스처럼 즐긴 청우", "u": "https://blog.naver.com/fkdlxls11/224423909839"}, {"d": "2026-09-29", "a": "어쩔저쩔티비~", "t": "해운대일식코스요리 천천히 이어지는 청우 정식", "u": "https://blog.naver.com/hus0911/224423889296"}, {"d": "2026-09-14", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 이자까야 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224402781123"}, {"d": "2026-09-01", "a": "세상은 넓고 먹을건 많다", "t": "[내돈내산] 부산여행 / 해운대맛집 / 해운대이자카야 / 해운대오마카세 '청우'", "u": "https://blog.naver.com/enjoymylife19/224397008814"}, {"d": "2026-08-27", "a": "유림이의 블로그", "t": "해운대 이자까야 한 접시씩 천천히 즐겼던 청우 정식", "u": "https://blog.naver.com/youelim/224391334299"}, {"d": "2026-07-30", "a": "Daily Weekly -!", "t": "부산 해운대 이자카야 청우 내돈내산 안키모를 꼭 주문하세요", "u": "https://blog.naver.com/szoo1122/224362484992"}, {"d": "2026-07-14", "a": "내 폰 속 사진들 탈출기", "t": "[해운대] '청우' 이자카야 후기｜청우정식 7만원, 가족모임으로 좋았던 해운대 맛집", "u": "https://blog.naver.com/a-shot-chu/224346369029"}, {"d": "2026-06-15", "a": "GOMI_KONG", "t": "미식 노트#301 [부산/해운대] 청우 - 모둠사시미, 병어구이", "u": "https://blog.naver.com/gomi_kong/224316290942"}, {"d": "2026-05-23", "a": "역마살 J", "t": "[부산/해운대] 이자카야 청우 추천", "u": "https://blog.naver.com/sun_flower1115/224294523197"}, {"d": "2026-05-03", "a": "녹차", "t": "해운대 데이트 이자카야 청우 맛과 분위기 모두 만족스러워요", "u": "https://blog.naver.com/matcha_2943/224271096412"}, {"d": "2026-03-31", "a": "욤욤시스터즈, 오늘은 어디?", "t": "스끼다시 말고 회에 집중하고 싶을 때, 해운대 청우", "u": "https://blog.naver.com/yammysisters/224235065870"}, {"d": "2026-03-17", "a": "뭉디의 일상 기록", "t": "해운대 | 고급스러운 심야 식당 이자카야 숙성회 맛집 청우", "u": "https://blog.naver.com/ji__cloud/224219440776"}, {"d": "2026-02-24", "a": "쏠리몰리", "t": "해운대 고급진 이자카야, [청우]에서 청우 정식 먹고왔어요 / 내돈내산 후기", "u": "https://blog.naver.com/sollii-/224193846891"}, {"d": "2026-01-27", "a": "김갱의 일상 이야기", "t": "부산 해운대 분위기 좋은 심야식당 같은 이자카야 “청우“", "u": "https://blog.naver.com/kh7759/224161794250"}, {"d": "2025-12-31", "a": "돈 쓰는게 취미 글 쓰는게 특기인 30대 직장인", "t": "부산맛집 해운대 근처 조용하게 담소나누기 좋은 이자까야 '청우'", "u": "https://blog.naver.com/kimdang22_/224127786992"}, {"d": "2025-11-05", "a": "O리의 여행 다이어리", "t": "부산 숙성회 맛집 해운대 이자카야 청우 내돈내산 솔직후기", "u": "https://blog.naver.com/sj330035/224064387989"}, {"d": "2025-08-30", "a": "서일메디컬그룹 블로그", "t": "해운대 이자카야 청우 술집 맛집 중 숨겨진 보석 같은 곳", "u": "https://blog.naver.com/seoilmedi/223988816918"}, {"d": "2025-07-17", "a": "어느날의 기록", "t": "[부산 해운대] 먹어본 메로구이 중 1등 / 모든메뉴가 맛있는 청우", "u": "https://blog.naver.com/opl0709/223936606741"}, {"d": "2025-04-10", "a": "마마쭈", "t": "해운대에서 만나는 전통 일본식 술집 '청우 이자카야'", "u": "https://blog.naver.com/hee049/223828465389"}, {"d": "2025-03-16", "a": "지니로그", "t": "부산 이자카야 / 해운대 청우 / 해운대 술집 / 부산 사시미 / 청우 메뉴", "u": "https://blog.naver.com/dbwls1423/223798047306"}, {"d": "2025-03-11", "a": "맛집", "t": "부산 해운대 맛집 청우 주차 영업시간 정보", "u": "https://blog.naver.com/donggoo9610/223789756636"}, {"d": "2025-02-03", "a": "토마토의 노트,", "t": "코스로 즐기는 해운대 이자카야 술집 청우", "u": "https://blog.naver.com/to_matto/223734537901"}, {"d": "2024-12-02", "a": "영원히 꿈꾸고 싶은 나라 파랑새", "t": "해운대 이자카야 청우 : 시메사바 모듬사시미 맛집", "u": "https://blog.naver.com/bethanyk/223679222672"}, {"d": "2024-11-20", "a": "봉순일기", "t": "해운대 이자카야 청우 청우정식 오마카세 후기", "u": "https://blog.naver.com/hando_0/223666992682"}, {"d": "2024-11-07", "a": "강한아줌마", "t": "해운대찐맛집 / 청우 / 운영시간 가격 주차 리뷰", "u": "https://blog.naver.com/wwww2622/223650883938"}, {"d": "2024-10-26", "a": "나의 맛집 여행기", "t": "부산 해운대 해수욕장 이자카야 사시미 찐 맛집 청우", "u": "https://blog.naver.com/jyback0813/223634518376"}, {"d": "2024-07-13", "a": "daxomyy 다죠미", "t": "[부산 맛집] 해운대 이자카야 리뷰ㅣ청우 :: 최고의 숙성회 맛집", "u": "https://blog.naver.com/dazomiii/223511521785"}, {"d": "2024-06-19", "a": "친친 블로그", "t": "해운대 숙성 사시미 맛집 이자카야 청우", "u": "https://blog.naver.com/huei1984/223483697246"}, {"d": "2024-05-30", "a": "울산에서 한의원을 하는 서울남자", "t": "해운대 이자카야 청우에서 부산 놀러온 친구와 술한잔 했습니다", "u": "https://blog.naver.com/jellee972/223463923815"}, {"d": "2024-04-29", "a": "GROW-IN 글로인", "t": "(해운대 이자카야) 해운대 사시미맛집 청우", "u": "https://blog.naver.com/yhl4793/223431116833"}, {"d": "2024-03-09", "a": "오늘, 하루", "t": "해운대 사시미맛집 이자카야 청우", "u": "https://blog.naver.com/120829_/223377999801"}, {"d": "2024-01-11", "a": "오늘 1900C", "t": "사시미 좋아하면 모를수가 없는 그 곳! 해운대 청우", "u": "https://blog.naver.com/1900c_/223319005361"}, {"d": "2023-12-26", "a": "새로운 시작 또 다른 세상", "t": "부산 해운대 맛집 분위기 좋은 이자카야 청우", "u": "https://blog.naver.com/buddygood/223303183715"}, {"d": "2023-12-25", "a": "맛탐방 여행탐방 신혼일기", "t": "부산 해운대 이자카야 <청우> 내돈내산 찐맛집 리뷰", "u": "https://blog.naver.com/wldbs1414/223302520235"}, {"d": "2023-12-25", "a": "all about Busan", "t": "부산 해운대 이자카야 청우 현지인 추천 맛집", "u": "https://blog.naver.com/serenity203/223302808463"}];
+  const CAPS=[
+    {src:'img/rv-2.webp',u:'뉴욕타이머',d:'2026.04.30'},{src:'img/rv-1.webp',u:'콩',d:'2026.08.16'},
+    {src:'img/rv-4.webp',u:'지구여행자',d:'2023.06.13'},{src:'img/rv-3.webp',u:'SKH',d:'2025.04.30'},
+    {src:'img/rv-5.webp',u:'hellohellolo',d:'2025.08.16'},{src:'img/rv-8.webp',u:'눈굴리는누누',d:'2023.05.17'},
+    {src:'img/rv-6.webp',u:'구름위술잔',d:'2024.02.25'},{src:'img/rv-7.webp',u:'정예린',d:'2023.06.18'}
   ];
-
-  const T={
-    en:{n8:'Blog',vRH:'In our guests’ words',vS:'Kakao Map rating · 29 reviews (Dec 2026)',vN:'* Excerpts from public reviews on Kakao Map (in Korean). See full reviews on Kakao Map and NAVER Place.',bH:'Cheongwoo on the blogs',bB:'Blog posts by guests who visited. Tap a title to read the original (Korean).',bSt:'blog reviews',bMore:'Show more',bAll:'See all on NAVER ↗',n7:'Reviews',naverP:'NAVER Place ↗',onH:'Stories from our guests',onB:'See Cheongwoo today through visitor reviews on NAVER Place and Kakao Map, blog posts and Instagram photos.',l1:'NAVER Place',l1s:'Hours · menu · booking · directions',l2:'NAVER visitor reviews',l2s:'Receipt-verified reviews and photos',l3:'Blog reviews',l3s:'Posts about the set meal and sashimi',l4:'Kakao Map reviews',l4s:'Ratings and reviews',l5s:'Guests’ photos on Instagram',tag:'When you post, tag',n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
-      h1:'Upstairs in a Haeundae alley, past the noren —<br><em>thick-cut sashimi</em> and a glass.',
-      hero:'The owner-chef cuts the day’s fish generously; set meals arrive one plate at a time. A quiet late night in Haeundae.',
-      hours:'Mon–Sat 17:30 – 23:40',hfSig:'Assorted sashimi for 2 · 70,000',hfAcc:'11 min walk, Haeundae Stn exit 7',
-      inH:'A quiet room for<br>generous sashimi',inQ:'Fish cut thick enough to taste. Set meals, unhurried, one plate at a time.',
-      inB:'Cheongwoo is a Japanese-style izakaya where the owner-chef cooks and greets every guest. From chilled sashimi to warm abalone and grilled fish, crisp tempura and a final rice course — dinner flows as one story.',
-      k1:'Mon–Sat · closed Sundays',k2b:'Free corkage',k2:'Bring a bottle you love',k3b:'Group seating',k3:'Bar table · groups welcome',k4b:'Parking',k4:'In front of the building',
-      gaH:'Upstairs in the alley,<br>a small garden behind glass',gaB:'Climb the stairs to a green garden and pines running along floor-to-ceiling windows — a quiet second-floor view in the middle of Haeundae.',
-      cH:'Not one tray —<br>a course, plate by plate',cB:'First visit? Try the Cheongwoo set. Omakase and a sushi course are also available.',
-      c1:'Omakase',c1p:'The chef’s choice with the day’s best ingredients.',c2:'Cheongwoo set',c2p:'Otoshi, sashimi, sushi, grilled, fried and soup, in order.',c3:'Sushi course',c3p:'Nigiri one piece at a time — sushi counter only.',won:'KRW',best:'Pick',
-      f1:'Otoshi',f2:'Sashimi',f3:'Sushi',f4:'Grilled',f5:'Fried',f6:'Soup',flowN:'* Example flow; it changes with the day’s ingredients.',
-      sH:'Signature plates',d1:'Assorted sashimi (2)',d1p:'Thick-cut, varied fish. For 3: 95,000 · for 4: 130,000',d2:'Assorted sushi (12 pc)',d2p:'Twelve pieces, shaped by the chef.',d3:'Seared bluefin tuna',d3p:'Lightly seared bluefin tuna.',d4:'Miso-grilled mero',d4p:'Also loved: salt-grilled sea bream head (25,000).',ask:'Ask',
-      oH:'Full menu',oB:'From sashimi to konowata, grill, tempura and hot dishes. Menu and prices may change.',oF1:'KRW · per the restaurant’s menu board',oF2:'Ask the chef about allergies or ingredients.',
-      skH:'A glass for<br>every slice',skB:'From premium Korean soju (Hwayo, Ilpoom Jinro) to Japanese shochu (Hyakunen no Kodoku, Manzen), Yebisu on draft and Suntory highballs. Ask the chef for a pairing.',ckB:'Free corkage',ck:'Bring your favourite bottle — Cheongwoo charges no corkage.',
-      gH:'Nights at Cheongwoo',gN:'* Menu boards are the restaurant’s own (Nov 2024); other images are mood visuals, to be replaced with current photos.',
-      rH:'Your seat tonight',rB:'Counter and group tables can be booked. For omakase or groups, please book a day ahead.',kakao:'View on Kakao Map ↗',
-      b1:'Mon–Sat 17:30 – 23:40',b2:'Free corkage',b3:'Group seating',b4:'Parking in front',
-      vH:'Find us',addr:'2F, 8-12 Haeundaehaebyeon-ro 209beon-gil, Haeundae-gu, Busan',vHours:'Mon–Sat 17:30 – 23:40<small>Closed Sundays · call to confirm public holidays</small>',
-      vSub:'Line 2 Haeundae Station, exit 7<small>about 690 m · 11 min walk</small>',vPark:'Parking in front of the building<small>Limited — please call ahead</small>',route:'Directions ↗',
-      pin:'Alley north of Haeundae Beach, 2nd floor. Look for the noren and lantern.',r1:'From Haeundae Stn exit 7',r1s:'About 690 m from exit 7 — an 11-minute walk.',
-      r2:'From Haeundae Beach',r2s:'A few steps inland from the beach — perfect after a seaside walk.',r3:'By car',r3s:'Parking in front of the building. Call ahead on weekend evenings.',
-      top:'Top ↑',credit:'Menu, prices and hours per Kakao Map listing (Dec 2026); subject to change.',fabMenu:'Menu'},
-    ja:{n8:'ブログ',vRH:'お客様のひとこと',vS:'カカオマップ評価 · 口コミ29件（2026年12月現在）',vN:'※カカオマップの公開口コミから一部を抜粋（韓国語）。全文はカカオマップ・NAVERプレイスでご覧ください。',bH:'ブログで紹介された靑雨',bB:'来店した方々のブログ記事です。タイトルから原文（韓国語）へ。',bSt:'件のブログ口コミ',bMore:'もっと見る',bAll:'NAVERですべて見る ↗',n7:'口コミ',naverP:'NAVERプレイス ↗',onH:'お客様の声',onB:'NAVERプレイスやカカオマップの口コミ、ブログ、Instagramの写真で今の靑雨をご覧ください。',l1:'NAVERプレイス',l1s:'営業情報 · メニュー · 予約 · ルート',l2:'NAVER 来店レビュー',l2s:'レシート認証の口コミと写真',l3:'ブログの口コミ',l3s:'定食・刺身の来店記',l4:'カカオマップの口コミ',l4s:'評価と口コミ',l5s:'Instagramに投稿された写真',tag:'投稿の際はぜひ',n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
-      h1:'海雲台の路地の二階、暖簾の向こうで<br><em>厚切りの刺身</em>と一杯を。',
-      hero:'店主がその日の魚を大きく切り、定食は一皿ずつ順にお出しします。静かに語らえる海雲台の夜。',
-      hours:'月–土 17:30 – 23:40',hfSig:'刺身盛り合わせ 2人前 70,000',hfAcc:'海雲台駅7番出口 徒歩11分',
-      inH:'静かな空間で味わう<br>大ぶりの刺身',inQ:'魚は歯ごたえが生きる厚さに。定食は急がず、一皿ずつ。',
-      inB:'靑雨は店主が自ら料理し、お客様を迎える日本式の居酒屋です。冷たい刺身から温かい鮑と焼き魚、揚げ物、締めの食事まで、一つの流れのように続きます。',
-      k1:'月–土営業 · 日曜定休',k2b:'持込料無料',k2:'お好きなお酒をどうぞ',k3b:'団体席',k3:'バーテーブル · 団体可',k4b:'駐車',k4:'建物前に駐車可',
-      gaH:'路地の二階、<br>ガラス越しの小さな庭',gaB:'階段を上がると、ガラス窓に沿って緑の庭と松が迎えます。海雲台の真ん中で一息つける、靑雨だけの二階の景色。',
-      cH:'一度に並べず、<br>一皿ずつ続くコース',cB:'初めての方には靑雨定食がおすすめ。おまかせ、寿司コースもございます。',
-      c1:'おまかせ',c1p:'その日最良の素材で店主が組み立てるコース。',c2:'靑雨定食',c2p:'刺身・鮑・寿司・焼き魚・揚げ物・食事が順に続く看板コース。',c3:'寿司コース',c3p:'一貫ずつ握る寿司中心のコース。',won:'ウォン',best:'おすすめ',
-      f1:'お通し',f2:'刺身',f3:'寿司',f4:'焼物',f5:'揚物',f6:'汁物',flowN:'※構成例です。その日の仕入れにより変わります。',
-      sH:'靑雨の看板料理',d1:'刺身盛り合わせ（2人前）',d1p:'厚切りの多彩な魚。3人前95,000・4人前130,000',d2:'靑雨 寿司盛り合わせ（12貫）',d2p:'店主が一貫ずつ握る十二貫。',d3:'本鮪のたたき',d3p:'表面だけ炙った本鮪のたたき。',d4:'メロの味噌焼き',d4p:'鯛かぶと塩焼き（25,000）も人気です。',ask:'要問合せ',
-      oH:'お品書き',oB:'刺身からこのわた、焼物、揚物、温かい料理まで。内容と価格は変更になる場合があります。',oF1:'単位：ウォン · 店内お品書き基準',oF2:'アレルギーや食材は店主へお気軽にどうぞ。',
-      skH:'刺身ひと切れに<br>寄り添う一杯',skB:'華耀など韓国のプレミアム焼酎から、百年の孤独・萬膳など本格焼酎、ヱビス生、サントリーハイボールまで。',ckB:'持込料無料',ck:'大切なお酒をお持ちください。靑雨は持込料をいただきません。',
-      gH:'靑雨の夜',gN:'※お品書きは店舗登録版（2024年11月）、その他はイメージ写真です。',
-      rH:'今宵、靑雨のお席を',rB:'カウンター・団体席ともご予約いただけます。おまかせ・団体は前日までのご予約をおすすめします。',kakao:'カカオマップで見る ↗',
-      b1:'月–土 17:30 – 23:40',b2:'持込料無料',b3:'団体席',b4:'建物前に駐車可',
-      vH:'アクセス',addr:'釜山広域市 海雲台区 海雲台海辺路209番ギル 8-12 2階',vHours:'月–土 17:30 – 23:40<small>日曜定休 · 祝日はお電話でご確認ください</small>',
-      vSub:'2号線 海雲台駅 7番出口<small>約690m · 徒歩約11分</small>',vPark:'建物前に駐車可<small>台数に限りがあります</small>',route:'ルート案内 ↗',
-      pin:'海雲台海水浴場の北の路地、建物の2階。暖簾と提灯が目印です。',r1:'海雲台駅7番出口から',r1s:'7番出口から約690m、徒歩約11分。',
-      r2:'海雲台海水浴場から',r2s:'浜辺から路地へ数歩。海辺の散歩帰りに。',r3:'お車で',r3s:'建物前に駐車可。週末の夜は事前にお電話を。',
-      top:'トップへ ↑',credit:'メニュー・価格・営業時間はカカオマップ掲載情報（2026年12月）に基づき、変更になる場合があります。',fabMenu:'お品書き'}
-  };
-
-  if(typeof INSTAGRAM!=='undefined'&&INSTAGRAM){document.querySelectorAll('a[href*="instagram.com/explore"]').forEach(a=>a.href='https://www.instagram.com/'+INSTAGRAM+'/');const n=document.getElementById('igName');if(n)n.textContent='@'+INSTAGRAM;}
-  let lang='ko';
-  const fmt=n=>typeof n==='number'?n.toLocaleString('ko-KR'):n;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=n=>typeof n==='number'?n.toLocaleString('ko-KR'):n;
+  let lang='ko';
 
-  /* ---------- menu board ---------- */
-  const cats=document.getElementById('cats'),board=document.getElementById('board');
-  let curCat='course';
-  const renderCats=()=>{cats.innerHTML=MENU.map(c=>`<button type="button" role="tab" aria-selected="${c.id===curCat}" data-c="${c.id}">${esc(c[lang]||c.ko)}</button>`).join('')};
-  const renderBoard=()=>{const c=MENU.find(m=>m.id===curCat);
-    board.innerHTML=c.items.map(([ko,en,p,d,tag])=>`<div class="mi"><h4>${esc(ko)}${tag?`<span class="tag">${esc(lang==='ko'?'추천':lang==='ja'?'おすすめ':'Pick')}</span>`:''}<small>${esc(en)}</small></h4><span class="price">${fmt(p)}</span>${d&&lang==='ko'?`<p>${esc(d)}</p>`:''}</div>`).join('')};
-  cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curCat=b.dataset.c;renderCats();renderBoard()});
+  /* theme */
+  const setTheme=t=>{document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));
+    document.querySelector('meta[name=theme-color]').content=t==='day'?'#f1e9da':'#0c0b0a';try{localStorage.setItem('cw-theme',t)}catch(e){}};
+  setTheme(document.documentElement.getAttribute('data-theme'));
+  try{localStorage.removeItem('cw-theme-auto')}catch(e){}
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet)));
 
-  /* ---------- gallery ---------- */
-  const grid=document.getElementById('grid'),filters=document.getElementById('filters');
-  const FL={ko:{all:'전체',real:'실제 매장',food:'음식',space:'공간',menu:'메뉴판'},en:{all:'All',real:'Real photos',food:'Food',space:'Space',menu:'Menu boards'},ja:{all:'すべて',real:'店舗写真',food:'料理',space:'空間',menu:'お品書き'}};
-  let curF='all';
-  const hasReal=GALLERY.some(g=>g.real);
-  const renderFilters=()=>{const keys=['all','food','space','menu'];
-    filters.innerHTML=keys.map(k=>`<button type="button" aria-pressed="${k===curF}" data-f="${k}">${FL[lang][k]}</button>`).join('')};
-  grid.innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" data-i="${i}" data-c="${g.c}" data-real="${!!g.real}"><img src="${esc(g.src)}" alt="${esc(g.t)}" loading="lazy"><figcaption>${esc(g.t)}</figcaption>${g.real?'<span class="rbadge">REAL</span>':''}</figure>`).join('');
-  const applyF=()=>grid.querySelectorAll('figure').forEach(f=>{f.hidden=!(curF==='all'||(curF==='real'?f.dataset.real==='true':f.dataset.c===curF))});
-  filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curF=b.dataset.f;renderFilters();applyF()});
-  if(GALLERY.every(g=>g.real))document.getElementById('galNote').hidden=true;
+  if(INSTAGRAM){const a=document.getElementById('igLink');a.href='https://www.instagram.com/'+INSTAGRAM+'/';a.textContent='@'+INSTAGRAM}
 
-  const lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');let lbI=0;
-  const vis=()=>[...grid.querySelectorAll('figure:not([hidden])')].map(f=>+f.dataset.i);
-  const show=i=>{lbI=i;const g=GALLERY[i];lbImg.src=g.src;lbImg.alt=g.t;lbCap.textContent=g.t};
+  /* hero video */
+  const hv=document.getElementById('hv'),vbtn=document.getElementById('vbtn'),vprog=document.getElementById('vprog');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){hv.pause();hv.removeAttribute('autoplay')}
+  const syncBtn=()=>{vbtn.textContent=hv.paused?'▶':'❚❚';vbtn.setAttribute('aria-label',hv.paused?'영상 재생':'영상 일시정지')};
+  vbtn.addEventListener('click',()=>{hv.paused?hv.play().catch(()=>{}):hv.pause();syncBtn()});
+  hv.addEventListener('timeupdate',()=>{if(hv.duration)vprog.style.width=(hv.currentTime/hv.duration*100)+'%'});
+  hv.addEventListener('play',syncBtn);hv.addEventListener('pause',syncBtn);syncBtn();
+
+  /* lightbox for menu sheets */
+  const LBS=['img/menu-1.webp','img/menu-2.webp','img/menu-3.webp'];
+  const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');let li=0;
+  const show=i=>{li=(i+LBS.length)%LBS.length;lbImg.src=LBS[li];lbImg.alt='메뉴판 '+(li+1)};
   const openLb=i=>{show(i);lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('.x').focus()};
   const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow=''};
-  const step=d=>{const v=vis();const k=v.indexOf(lbI);show(v[(k+d+v.length)%v.length])};
-  grid.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)openLb(+f.dataset.i)});
-  grid.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f)openLb(+f.dataset.i)}});
-  document.addEventListener('click',e=>{if(e.target.closest('#boardBtn'))openLb(GALLERY.findIndex(g=>g.src.includes('menu-1')))});
-  lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
+  document.querySelectorAll('[data-lb]').forEach(f=>{f.tabIndex=0;f.addEventListener('click',()=>openLb(+f.dataset.lb));f.addEventListener('keydown',e=>{if(e.key==='Enter')openLb(+f.dataset.lb)})});
+  lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>show(li-1);lb.querySelector('.nx').onclick=()=>show(li+1);
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
-  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
 
-  /* ---------- reviews & blog ---------- */
-  const REVIEWS=[{"d": "2026-08-16", "s": 5, "u": "콩", "t": "사시미가 넘 맛있었어요! 셰프님도 친절하시고, 양도 많고 추천합니다."}, {"d": "2026-04-30", "s": 5, "u": "뉴욕타이머", "t": "재료를 전혀 안 아끼심. 7만원에 어떻게 이런 세트가 나오는지 의아할 정도."}, {"d": "2025-08-16", "s": 5, "u": "hellohellolo", "t": "정말 다른 곳과 비교되는 맛이라 너무 기억에 남네요. 강추에요."}, {"d": "2025-04-30", "s": 5, "u": "SKH", "t": "해운대에서 2차를 고민한다면 주저 없이 청우로. 기본 안주부터 모둠회까지 만족."}, {"d": "2024-02-25", "s": 5, "u": "구름위술잔", "t": "두툼한 숙성회. 신선한 성게알. 한 점 한 점 아까웠습니다."}, {"d": "2023-06-13", "s": 5, "u": "지구여행자", "t": "두툼한 참치 사시미에, 근래 먹은 대하튀김 중 가장 바삭했습니다."}, {"d": "2023-06-18", "s": 5, "u": "정예린", "t": "오마카세 먹었는데 너무 맛있어서 추천드립니다. 감동 그 자체."}, {"d": "2023-05-17", "s": 5, "u": "눈굴리는누누", "t": "회가 진짜 쫀득하고 크기도 손바닥 절반만 함. 분위기 넘 좋아요."}];
-  const BLOGS=[{"d": "2026-11-30", "a": "네이버 블로그", "t": "해운대선술집 조용하게 한잔하며 즐긴 청우 정식", "u": "https://blog.naver.com/k018684/224498326137"}, {"d": "2026-11-30", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 일식집 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224498467909"}, {"d": "2026-11-30", "a": "쟤로변해쓰!", "t": "해운대 이자카야 차가운 사시미부터 따뜻한 요리까지 이어진 청우", "u": "https://blog.naver.com/zerobene/224498321832"}, {"d": "2026-11-27", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 오랜만에 만난 친구와 사시미와 전복으로 여유롭게 식사한 청우", "u": "https://blog.naver.com/fkdlxls11/224495117861"}, {"d": "2026-11-27", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 기억에 남았던 청우", "u": "https://blog.naver.com/been9208/224495114441"}, {"d": "2026-11-23", "a": "Hi! 천고마비의 계절", "t": "조용한 저녁이 좋았던 해운대 청우 모듬 사시미 후기", "u": "https://blog.naver.com/jajeong11/224488951561"}, {"d": "2026-11-01", "a": "낭만곰의 오토워시 디테일링.", "t": "해운대 청우 이자카야｜비 오는 듯한 분위기, 두툼한 참치와 숙성회로 즐긴 2차", "u": "https://blog.naver.com/ldhbjh/224460285424"}, {"d": "2026-10-27", "a": "만두피's daily", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 인상적인 청우", "u": "https://blog.naver.com/manpujeog/224452244865"}, {"d": "2026-10-21", "a": "만두피's daily", "t": "해운대이자까야맛집 큼지막한 모듬 사시미와 찐 전복이 기억에 남은 청우", "u": "https://blog.naver.com/manpujeog/224445567626"}, {"d": "2026-10-14", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 친구와 조용히 사시미와 전복 즐긴 고급스러운 청우", "u": "https://blog.naver.com/fkdlxls11/224440687732"}, {"d": "2026-10-12", "a": "rlaskarn2597님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남는 청우", "u": "https://blog.naver.com/rlaskarn2597/224435193736"}, {"d": "2026-10-07", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대일식코스 한 점의 크기부터 달랐던 청우 정식", "u": "https://blog.naver.com/been9208/224433119250"}, {"d": "2026-10-05", "a": "니도맛있나? 나도 맛있다!", "t": "해운대 이자카야 천천히 코스처럼 즐긴 청우 정식", "u": "https://blog.naver.com/massida1/224431158407"}, {"d": "2026-09-30", "a": "haelyun282님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남은 청우", "u": "https://blog.naver.com/haelyun282/224424835417"}, {"d": "2026-09-29", "a": "갓생 살기 프로젝트", "t": "해운대 일본식선술집 차분하게 코스처럼 즐긴 청우", "u": "https://blog.naver.com/fkdlxls11/224423909839"}, {"d": "2026-09-29", "a": "어쩔저쩔티비~", "t": "해운대일식코스요리 천천히 이어지는 청우 정식", "u": "https://blog.naver.com/hus0911/224423889296"}, {"d": "2026-09-14", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 이자까야 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224402781123"}, {"d": "2026-09-01", "a": "세상은 넓고 먹을건 많다", "t": "[내돈내산] 부산여행 / 해운대맛집 / 해운대이자카야 / 해운대오마카세 '청우'", "u": "https://blog.naver.com/enjoymylife19/224397008814"}, {"d": "2026-08-27", "a": "유림이의 블로그", "t": "해운대 이자까야 한 접시씩 천천히 즐겼던 청우 정식", "u": "https://blog.naver.com/youelim/224391334299"}, {"d": "2026-07-30", "a": "Daily Weekly -!", "t": "부산 해운대 이자카야 청우 내돈내산 안키모를 꼭 주문하세요", "u": "https://blog.naver.com/szoo1122/224362484992"}, {"d": "2026-07-14", "a": "내 폰 속 사진들 탈출기", "t": "[해운대] '청우' 이자카야 후기｜청우정식 7만원, 가족모임으로 좋았던 해운대 맛집", "u": "https://blog.naver.com/a-shot-chu/224346369029"}, {"d": "2026-06-15", "a": "GOMI_KONG", "t": "미식 노트#301 [부산/해운대] 청우 - 모둠사시미, 병어구이", "u": "https://blog.naver.com/gomi_kong/224316290942"}, {"d": "2026-05-23", "a": "역마살 J", "t": "[부산/해운대] 이자카야 청우 추천", "u": "https://blog.naver.com/sun_flower1115/224294523197"}, {"d": "2026-05-03", "a": "녹차", "t": "해운대 데이트 이자카야 청우 맛과 분위기 모두 만족스러워요", "u": "https://blog.naver.com/matcha_2943/224271096412"}, {"d": "2026-03-31", "a": "욤욤시스터즈, 오늘은 어디?", "t": "스끼다시 말고 회에 집중하고 싶을 때, 해운대 청우", "u": "https://blog.naver.com/yammysisters/224235065870"}, {"d": "2026-03-17", "a": "뭉디의 일상 기록", "t": "해운대 | 고급스러운 심야 식당 이자카야 숙성회 맛집 청우", "u": "https://blog.naver.com/ji__cloud/224219440776"}, {"d": "2026-02-24", "a": "쏠리몰리", "t": "해운대 고급진 이자카야, [청우]에서 청우 정식 먹고왔어요 / 내돈내산 후기", "u": "https://blog.naver.com/sollii-/224193846891"}, {"d": "2026-01-27", "a": "김갱의 일상 이야기", "t": "부산 해운대 분위기 좋은 심야식당 같은 이자카야 “청우“", "u": "https://blog.naver.com/kh7759/224161794250"}, {"d": "2025-12-31", "a": "돈 쓰는게 취미 글 쓰는게 특기인 30대 직장인", "t": "부산맛집 해운대 근처 조용하게 담소나누기 좋은 이자까야 '청우'", "u": "https://blog.naver.com/kimdang22_/224127786992"}, {"d": "2025-11-05", "a": "O리의 여행 다이어리", "t": "부산 숙성회 맛집 해운대 이자카야 청우 내돈내산 솔직후기", "u": "https://blog.naver.com/sj330035/224064387989"}, {"d": "2025-08-30", "a": "서일메디컬그룹 블로그", "t": "해운대 이자카야 청우 술집 맛집 중 숨겨진 보석 같은 곳", "u": "https://blog.naver.com/seoilmedi/223988816918"}, {"d": "2025-07-17", "a": "어느날의 기록", "t": "[부산 해운대] 먹어본 메로구이 중 1등 / 모든메뉴가 맛있는 청우", "u": "https://blog.naver.com/opl0709/223936606741"}, {"d": "2025-04-10", "a": "마마쭈", "t": "해운대에서 만나는 전통 일본식 술집 '청우 이자카야'", "u": "https://blog.naver.com/hee049/223828465389"}, {"d": "2025-03-16", "a": "지니로그", "t": "부산 이자카야 / 해운대 청우 / 해운대 술집 / 부산 사시미 / 청우 메뉴", "u": "https://blog.naver.com/dbwls1423/223798047306"}, {"d": "2025-03-11", "a": "맛집", "t": "부산 해운대 맛집 청우 주차 영업시간 정보", "u": "https://blog.naver.com/donggoo9610/223789756636"}, {"d": "2025-02-03", "a": "토마토의 노트,", "t": "코스로 즐기는 해운대 이자카야 술집 청우", "u": "https://blog.naver.com/to_matto/223734537901"}, {"d": "2024-12-02", "a": "영원히 꿈꾸고 싶은 나라 파랑새", "t": "해운대 이자카야 청우 : 시메사바 모듬사시미 맛집", "u": "https://blog.naver.com/bethanyk/223679222672"}, {"d": "2024-11-20", "a": "봉순일기", "t": "해운대 이자카야 청우 청우정식 오마카세 후기", "u": "https://blog.naver.com/hando_0/223666992682"}, {"d": "2024-11-07", "a": "강한아줌마", "t": "해운대찐맛집 / 청우 / 운영시간 가격 주차 리뷰", "u": "https://blog.naver.com/wwww2622/223650883938"}, {"d": "2024-10-26", "a": "나의 맛집 여행기", "t": "부산 해운대 해수욕장 이자카야 사시미 찐 맛집 청우", "u": "https://blog.naver.com/jyback0813/223634518376"}, {"d": "2024-07-13", "a": "daxomyy 다죠미", "t": "[부산 맛집] 해운대 이자카야 리뷰ㅣ청우 :: 최고의 숙성회 맛집", "u": "https://blog.naver.com/dazomiii/223511521785"}, {"d": "2024-06-19", "a": "친친 블로그", "t": "해운대 숙성 사시미 맛집 이자카야 청우", "u": "https://blog.naver.com/huei1984/223483697246"}, {"d": "2024-05-30", "a": "울산에서 한의원을 하는 서울남자", "t": "해운대 이자카야 청우에서 부산 놀러온 친구와 술한잔 했습니다", "u": "https://blog.naver.com/jellee972/223463923815"}, {"d": "2024-04-29", "a": "GROW-IN 글로인", "t": "(해운대 이자카야) 해운대 사시미맛집 청우", "u": "https://blog.naver.com/yhl4793/223431116833"}, {"d": "2024-03-09", "a": "오늘, 하루", "t": "해운대 사시미맛집 이자카야 청우", "u": "https://blog.naver.com/120829_/223377999801"}, {"d": "2024-01-11", "a": "오늘 1900C", "t": "사시미 좋아하면 모를수가 없는 그 곳! 해운대 청우", "u": "https://blog.naver.com/1900c_/223319005361"}, {"d": "2023-12-26", "a": "새로운 시작 또 다른 세상", "t": "부산 해운대 맛집 분위기 좋은 이자카야 청우", "u": "https://blog.naver.com/buddygood/223303183715"}, {"d": "2023-12-25", "a": "맛탐방 여행탐방 신혼일기", "t": "부산 해운대 이자카야 <청우> 내돈내산 찐맛집 리뷰", "u": "https://blog.naver.com/wldbs1414/223302520235"}, {"d": "2023-12-25", "a": "all about Busan", "t": "부산 해운대 이자카야 청우 현지인 추천 맛집", "u": "https://blog.naver.com/serenity203/223302808463"}];
-  document.getElementById('vrail').innerHTML=REVIEWS.map(r=>`<article class="vcard"><p>${esc(r.t)}</p><div class="vf"><span>${esc(r.u)} · ${esc(r.d.slice(0,7).replace('-','.'))}</span><span class="st" aria-label="별점 ${r.s}">${'★'.repeat(r.s)}</span></div></article>`).join('');
+  /* text menu */
+  const tm=document.getElementById('tm'),tmBtn=document.getElementById('tmBtn'),cats=document.getElementById('cats'),board=document.getElementById('board');
+  let cur='course';
+  const renderCats=()=>{cats.innerHTML=MENU.map(c=>`<button type="button" role="tab" aria-selected="${c.id===cur}" data-c="${c.id}">${esc(c[lang]||c.ko)}</button>`).join('')};
+  const renderBoard=()=>{const c=MENU.find(m=>m.id===cur);board.innerHTML=c.items.map(([ko,en,p,d])=>`<div class="mi"><h4>${esc(ko)}<small>${esc(en)}</small></h4><span class="p">${esc(fmt(p))}</span>${d&&lang==='ko'?`<p>${esc(d)}</p>`:''}</div>`).join('')};
+  cats.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderCats();renderBoard()});
+  tmBtn.addEventListener('click',()=>{const o=tm.hidden;tm.hidden=!o;tmBtn.setAttribute('aria-expanded',String(o));if(o){renderCats();renderBoard()}});
+
+  /* review captures */
+  document.getElementById('caps').innerHTML=CAPS.map(c=>`<figure class="cap"><img src="${esc(c.src)}" alt="${esc(c.u)} 님의 카카오맵 후기 (${esc(c.d)})" loading="lazy"><figcaption><span>kakaomap</span><span>${esc(c.d)}</span></figcaption></figure>`).join('');
+
+  /* blog */
   const blist=document.getElementById('blist'),bMore=document.getElementById('bMore'),bq=document.getElementById('bq');
   document.getElementById('bCount').textContent=BLOGS.length;
-  let shown=8;
-  const newest=BLOGS[0]?Date.parse(BLOGS[0].d):0;
-  const renderBlogs=()=>{const q=(bq.value||'').trim().toLowerCase();
-    const list=q?BLOGS.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q)):BLOGS;
-    const view=q?list:list.slice(0,shown);
+  let shown=8;const newest=BLOGS.length?Date.parse(BLOGS[0].d):0;
+  const renderBlogs=()=>{const q=(bq.value||'').trim().toLowerCase();const list=q?BLOGS.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q)):BLOGS;const view=q?list:list.slice(0,shown);
     blist.innerHTML=view.length?view.map(b=>{const fresh=(newest-Date.parse(b.d))<1209600000;return `<li><a href="${esc(b.u)}" target="_blank" rel="noopener"><time datetime="${esc(b.d)}">${esc(b.d.replace(/-/g,'.'))}</time><b>${fresh?'<span class="new">NEW</span>':''}${esc(b.t)}</b><small>${b.a==='네이버 블로그'?'네이버 블로그':esc(b.a)+' · 네이버 블로그'}</small><span class="ar" aria-hidden="true">↗</span></a></li>`}).join(''):'<li class="bempty">검색 결과가 없습니다.</li>';
-    bMore.hidden=!!q||shown>=list.length;};
-  bMore.addEventListener('click',()=>{shown+=12;renderBlogs()});
-  bq.addEventListener('input',renderBlogs);
-  renderBlogs();
+    bMore.hidden=!!q||shown>=list.length};
+  bMore.addEventListener('click',()=>{shown+=12;renderBlogs()});bq.addEventListener('input',renderBlogs);renderBlogs();
 
-  /* ---------- i18n ---------- */
+  /* i18n */
+  const T={
+    en:{n1:'Courses',n2:'Menu',n3:'Drinks',n4:'Reviews',n5:'Blog',n6:'Visit',tDay:'Day',tNight:'Night',call:'Call to book',sub:'Japanese-style izakaya, Haeundae',hDays:'Mon–Sat',hOff:'closed Sun',hAddr:'2F, 8-12 Haeundaehaebyeon-ro 209beon-gil',
+      kChef:'Owner chef',chefH:'Thick-cut sashimi.<br>A set meal, one plate at a time.',chefP:'Cheongwoo is a small second-floor izakaya where the owner-chef prepares the fish and greets every guest. The set meal arrives plate by plate, from otoshi to soup.',c1:'Free corkage',c2:'Group seating · bar',c3:'Parking in front',
+      vCourse:'Course',o1:'Omakase',o1d:'The chef’s choice of the day',o2:'Cheongwoo set',o2d:'Otoshi · sashimi · sushi · grilled · fried · soup',o3:'Sushi course',o3d:'Sushi counter only',won:'KRW',pick:'Signature',sash:'Assorted sashimi',ppl:'p',flow:'<b>First visit? Try the Cheongwoo set.</b> Prices per the menu board; seasonal and daily dishes at market price.',imgNote:'Styled image',
+      kBoard:'Menu',boardsH:'The menu board, as it is in the shop',boardsP:'Restaurant’s own menu board · Nov 2024 · tap to enlarge',s1:'Courses · sashimi · starters',s2:'Dishes · fried · grilled · soup',s3:'Drinks',tmBtn:'View as large text',
+      kDrink:'Drinks',drH:'Free corkage',drP:'Bring a bottle you love — no corkage charge. In-house: premium Korean soju, Japanese shochu and draft beer.',dr1:'Hyakunen no Kodoku',dr2:'Manzen',dr3:'Yebisu draft',dr4:'Suntory highball',
+      kRv:'Reviews',rvH:'Real reviews<br>on Kakao Map',rvCnt:'29 reviews · Dec 2026',b1:'Taste',b2:'Mood',b3:'Service',rvAll:'Read originals on Kakao Map ↗',rvNaver:'NAVER visitor reviews ↗',rvNote:'* Screenshots of public Kakao Map reviews (Korean). Profile photos blurred.',
+      kBl:'Blog reviews',pieces:'posts',blH:'Stories from guests',blP:'Visit posts on NAVER Blog. Tap a title to read the original (Korean).',bMore:'Show more',bAll:'See all on NAVER ↗',
+      kVs:'Visit',vsH:'Near Haeundae Beach,<br>second floor',vAddr:'2F, 8-12 Haeundaehaebyeon-ro 209beon-gil, Haeundae-gu, Busan',fH:'Hours',fHd:'Mon–Sat 17:30 – 23:40<small>Closed Sundays · call to confirm holidays</small>',fT:'Phone',fS:'Subway',fSd:'Line 2 Haeundae Stn, exit 7<small>about 690 m · 11 min walk</small>',fP:'Parking',fPd:'In front of the building<small>Limited — please call ahead</small>',route:'Kakao Map directions ↗',nmap:'NAVER Map ↗',pin:'2nd floor · walk to Haeundae Beach',callL:'Reservations',ch1:'NAVER Place',ch2:'Kakao Map',
+      foot:'Cheongwoo · 2F, 8-12 Haeundaehaebyeon-ro 209beon-gil, Busan · 051-743-3448',credit:'Menu and prices per the restaurant’s menu board (Nov 2024); hours per NAVER Place. Some food images are styled.',fabM:'Menu'},
+    ja:{n1:'コース',n2:'お品書き',n3:'お酒',n4:'口コミ',n5:'ブログ',n6:'アクセス',tDay:'昼',tNight:'夜',call:'電話予約',sub:'海雲台の日本式居酒屋',hDays:'月–土',hOff:'日曜定休',hAddr:'海雲台海辺路209番ギル 8-12 2階',
+      kChef:'店主',chefH:'厚切りの刺身。<br>一皿ずつ続く定食。',chefP:'靑雨は店主が自ら魚をさばき、お客様を迎える二階の小さな酒場です。定食はお通しから汁物まで一皿ずつ。',c1:'持込料無料',c2:'団体席 · カウンター',c3:'建物前に駐車可',
+      vCourse:'コース',o1:'おまかせ',o1d:'その日の素材で店主が組み立てるコース',o2:'靑雨定食',o2d:'お通し · 刺身 · 寿司 · 焼物 · 揚物 · 汁物',o3:'寿司コース',o3d:'寿司カウンター限定',won:'ウォン',pick:'看板',sash:'刺身盛り合わせ',ppl:'人前',flow:'<b>初めてなら靑雨定食を。</b>価格はお品書き基準、季節物・本日の焼物と汁物は時価です。',imgNote:'イメージ',
+      kBoard:'お品書き',boardsH:'店内のお品書きをそのまま',boardsP:'店舗登録版 · 2024年11月 · タップで拡大',s1:'コース · 刺身 · 前菜',s2:'一品 · 揚物 · 焼物 · 汁物',s3:'お酒',tmBtn:'大きな文字で見る',
+      kDrink:'お酒',drH:'持込料無料',drP:'お気に入りのお酒をどうぞ。持込料はいただきません。店内には韓国のプレミアム焼酎、本格焼酎、生ビールも。',dr1:'百年の孤独',dr2:'萬膳',dr3:'ヱビス生',dr4:'サントリーハイボール',
+      kRv:'口コミ',rvH:'カカオマップの<br>実際の口コミ',rvCnt:'口コミ29件 · 2026年12月',b1:'味',b2:'雰囲気',b3:'接客',rvAll:'カカオマップで原文を見る ↗',rvNaver:'NAVER来店レビュー ↗',rvNote:'※カカオマップ公開口コミの画面（韓国語）。プロフィール写真はぼかしています。',
+      kBl:'ブログ口コミ',pieces:'件',blH:'来店した方々の記事',blP:'NAVERブログの来店記。タイトルから原文（韓国語）へ。',bMore:'もっと見る',bAll:'NAVERですべて見る ↗',
+      kVs:'アクセス',vsH:'海雲台海水浴場のそば、<br>建物の2階',vAddr:'釜山広域市 海雲台区 海雲台海辺路209番ギル 8-12 2階',fH:'営業',fHd:'月–土 17:30 – 23:40<small>日曜定休 · 祝日はお電話で</small>',fT:'電話',fS:'地下鉄',fSd:'2号線 海雲台駅 7番出口<small>約690m · 徒歩約11分</small>',fP:'駐車',fPd:'建物前に駐車可<small>台数に限りあり</small>',route:'カカオマップでルート ↗',nmap:'NAVER地図 ↗',pin:'建物2階 · 海水浴場まで徒歩圏',callL:'ご予約',ch1:'NAVERプレイス',ch2:'カカオマップ',
+      foot:'靑雨 · 釜山 海雲台区 海雲台海辺路209番ギル 8-12 2階 · 051-743-3448',credit:'メニュー・価格は店舗のお品書き（2024年11月）、営業時間はNAVERプレイス基準。料理写真の一部はイメージです。',fabM:'お品書き'}
+  };
   const nodes=[...document.querySelectorAll('[data-i]')];const ko=new Map(nodes.map(n=>[n,n.innerHTML]));
-  const setLang=l=>{lang=l;document.documentElement.lang=l;
-    nodes.forEach(n=>{const v=l==='ko'?ko.get(n):(T[l]||{})[n.dataset.i];if(v!=null)n.innerHTML=v});
+  const setLang=l=>{lang=l;document.documentElement.lang=l;nodes.forEach(n=>{const v=l==='ko'?ko.get(n):(T[l]||{})[n.dataset.i];if(v!=null)n.innerHTML=v});
     document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
-    renderCats();renderBoard();renderFilters();
-    try{localStorage.setItem('cw-lang',l)}catch(e){}};
+    if(!tm.hidden){renderCats();renderBoard()}try{localStorage.setItem('cw-lang',l)}catch(e){}};
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
-  renderCats();renderBoard();renderFilters();
   try{const s=localStorage.getItem('cw-lang');if(s&&s!=='ko')setLang(s)}catch(e){}
 
-  /* ---------- hero slideshow ---------- */
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
-  dots.innerHTML=slides.map((_,i)=>`<button type="button" aria-label="${i+1}" class="${i?'':'on'}"></button>`).join('');
-  let si=0,timer;
-  const vidOf=i=>slides[i].querySelector('video');
-  const go=i=>{const pv=vidOf(si);slides[si].classList.remove('on');dots.children[si].classList.remove('on');si=(i+slides.length)%slides.length;slides[si].classList.add('on');dots.children[si].classList.add('on');
-    const img=slides[si].querySelector('img');if(img&&img.loading==='lazy')img.loading='eager';
-    const v=vidOf(si);if(v){try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(e){}}
-    if(pv&&pv!==v)setTimeout(()=>pv.pause(),2300)};
-  const play=()=>{if(reduce)return;clearTimeout(timer);timer=setTimeout(()=>{go(si+1);play()},+(slides[si].dataset.dur||6500))};
-  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...dots.children].indexOf(b));play()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer)}else{play()}});
-  {const v0=vidOf(0);if(v0&&!reduce){const p=v0.play();p&&p.catch(()=>{})}}
-  if(reduce)document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('autoplay')});
-  play();
-
-  /* ---------- nav / scroll ---------- */
+  /* header / drawer / reveal / active nav */
   const hdr=document.getElementById('hdr'),burger=document.querySelector('.burger'),drawer=document.getElementById('drawer');
   const setMenu=o=>{burger.setAttribute('aria-expanded',String(o));drawer.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''};
   burger.addEventListener('click',()=>setMenu(burger.getAttribute('aria-expanded')!=='true'));
   drawer.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-  const rail=document.getElementById('rail');const stepW=()=>rail.querySelector('.dish').getBoundingClientRect().width+20;
-  document.getElementById('prev').onclick=()=>rail.scrollBy({left:-stepW(),behavior:'smooth'});
-  document.getElementById('next').onclick=()=>rail.scrollBy({left:stepW(),behavior:'smooth'});
-  let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{hdr.classList.toggle('solid',scrollY>40);tick=false})},{passive:true});
-  hdr.classList.toggle('solid',scrollY>40);
-
-  const navLinks=[...document.querySelectorAll('.nav a')];
-  const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
-  const rvs=[...document.querySelectorAll('.rv'),document.getElementById('sake')];
-  if(reduce||!('IntersectionObserver' in window)){rvs.forEach(r=>r.classList.add('in'))}
-  else{
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-    rvs.forEach(r=>io.observe(r));
-    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);navLinks.forEach((a,k)=>a.classList.toggle('on',k===i))}}),{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(s=>s&&so.observe(s));
-  }
+  const onS=()=>hdr.classList.toggle('solid',scrollY>20);addEventListener('scroll',onS,{passive:true});onS();
+  const els=[...document.querySelectorAll('.rv-in')];
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));
+    setTimeout(()=>els.forEach(e=>e.classList.add('in')),2500);
+    const links=[...document.querySelectorAll('.nav a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,k)=>a.classList.toggle('on',k===i))}}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>s&&so.observe(s))}
 }
 </script>
 </body>
