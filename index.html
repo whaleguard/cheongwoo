@@ -256,6 +256,43 @@ section{position:relative}
 .route span{display:block;color:var(--muted);font-size:14px;margin-top:8px;word-break:keep-all}
 .route small{font:400 11px/1 var(--latin);letter-spacing:.24em;text-transform:uppercase;color:var(--amber)}
 
+/* reviews */
+.voices{padding:clamp(90px,11vw,160px) 0;background:var(--char);border-top:1px solid var(--line)}
+.voices-head{padding-inline:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:16px;border:1px solid var(--line);padding:14px 20px}
+.score:hover{border-color:var(--amber)}
+.score b{font:400 44px/1 var(--latin);color:var(--paper)}
+.score i{display:block;font-style:normal;color:var(--amber);letter-spacing:2px}
+.score small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.vrail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(280px,30vw,400px);gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:clamp(36px,4vw,56px) var(--pad) 22px;scrollbar-width:thin;scrollbar-color:var(--amber) transparent}
+.vcard{scroll-snap-align:start;border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,rgba(201,154,91,.05),transparent 60%)}
+.vcard p{font:400 19px/1.65 var(--serif);color:var(--paper);word-break:keep-all}
+.vcard p::before{content:"“";color:var(--seal);font-size:34px;line-height:0;vertical-align:-12px;margin-right:4px}
+.vcard .vf{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-top:auto}
+.vcard .st{color:var(--amber);letter-spacing:1px}
+.vnote{padding-inline:var(--pad);color:var(--dim);font-size:12px;margin-top:8px}
+/* blog */
+.blog{padding:clamp(90px,11vw,160px) var(--pad);border-top:1px solid var(--line)}
+.blog-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.bstat{display:flex;align-items:baseline;gap:10px}
+.bstat b{font:400 clamp(48px,6vw,80px)/1 var(--latin);color:var(--amber)}
+.bstat span{color:var(--muted);font-size:14px}
+.bsearch{margin-top:34px}
+.bsearch input{width:min(100%,460px);min-height:48px;background:transparent;border:1px solid var(--line);color:var(--paper);font:16px var(--serif);padding:0 16px}
+.bsearch input:focus{outline:none;border-color:var(--amber)}
+.blist{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.blist li{border-bottom:1px solid var(--line)}
+.blist a{display:grid;grid-template-columns:110px 1fr auto;gap:6px 24px;align-items:baseline;padding:22px 0;transition:padding .35s,color .35s}
+.blist a:hover{padding-left:10px;color:var(--amber)}
+.blist time{font:400 14px/1.4 var(--latin);color:var(--dim);letter-spacing:.06em}
+.blist b{font:400 18px/1.5 var(--serif);word-break:keep-all}
+.blist small{grid-column:2;color:var(--muted);font-size:13px}
+.blist .ar{grid-row:1/3;grid-column:3;color:var(--amber)}
+.blist .new{display:inline-block;font:500 10px/1 var(--latin);letter-spacing:.16em;background:var(--seal);color:#f3dccf;padding:4px 6px;margin-right:10px;vertical-align:3px}
+.bmore{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.bempty{padding:30px 0;color:var(--muted)}
+@media (max-width:760px){.blist a{grid-template-columns:1fr auto}.blist time,.blist b,.blist small{grid-column:1}.blist .ar{grid-row:1/4;grid-column:2}.vrail{grid-auto-columns:84vw}}
+
 /* online */
 .online{padding:clamp(90px,11vw,160px) var(--pad);border-top:1px solid var(--line)}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 clamp(24px,4vw,60px);margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--line)}
@@ -339,7 +376,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   <a class="brand" href="#top" aria-label="청우 홈"><b>青雨</b><span>CHEONGWOO</span></a>
   <nav class="nav" aria-label="주 메뉴">
     <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#online" data-i="n7">후기</a><a href="#visit" data-i="n6">오시는 길</a>
+    <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#reviews" data-i="n7">후기</a><a href="#blog" data-i="n8">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
   </nav>
   <div class="tools">
     <div class="lang" role="group" aria-label="Language">
@@ -351,7 +388,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 </header>
 <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
   <a href="#intro" data-i="n1">청우</a><a href="#course" data-i="n2">코스</a><a href="#oshinagaki" data-i="n3">전체 메뉴</a>
-  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#online" data-i="n7">후기</a><a href="#visit" data-i="n6">오시는 길</a>
+  <a href="#sake" data-i="n4">주류</a><a href="#gallery" data-i="n5">갤러리</a><a href="#reviews" data-i="n7">후기</a><a href="#blog" data-i="n8">블로그</a><a href="#visit" data-i="n6">오시는 길</a>
   <a class="tel" href="tel:0517433448">☎ 051-743-3448</a>
 </nav>
 
@@ -518,6 +555,27 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
 </div>
 </main>
 
+<section class="voices" id="reviews" aria-labelledby="vH">
+  <div class="voices-head rv">
+    <div><p class="label">Guest Reviews</p><h2 class="h2" id="vH" data-i="vRH">손님들이 남긴 한마디</h2></div>
+    <a class="score" href="https://place.map.kakao.com/27588365#comment" target="_blank" rel="noopener"><b>4.3</b><span><i aria-hidden="true">★★★★☆</i><small data-i="vS">카카오맵 평점 · 후기 29개 (2026.12 기준)</small></span></a>
+  </div>
+  <div class="vrail" id="vrail" tabindex="0" aria-label="방문 후기"></div>
+  <p class="vnote" data-i="vN">* 카카오맵에 공개된 방문 후기에서 일부 문장을 옮겼습니다. 전체 후기는 카카오맵·네이버 플레이스에서 확인하세요.</p>
+</section>
+
+<section class="blog" id="blog" aria-labelledby="bH">
+  <div class="blog-head rv">
+    <div><p class="label">Blog</p><h2 class="h2" id="bH" data-i="bH">블로그에 소개된 청우</h2>
+    <p class="body" data-i="bB">직접 다녀온 분들이 남긴 블로그 글 모음입니다. 제목을 누르면 원문으로 이동합니다.</p></div>
+    <div class="bstat"><b id="bCount">49</b><span data-i="bSt">편의 블로그 후기</span></div>
+  </div>
+  <div class="bsearch rv"><input id="bq" type="search" placeholder="키워드로 찾기 (예: 정식, 메로, 데이트)" aria-label="블로그 글 검색"></div>
+  <ol class="blist" id="blist"></ol>
+  <div class="bmore"><button type="button" class="cta" id="bMore" data-i="bMore">더 보기</button>
+  <a class="cta" href="https://search.naver.com/search.naver?where=blog&amp;query=%ED%95%B4%EC%9A%B4%EB%8C%80+%EC%B2%AD%EC%9A%B0" target="_blank" rel="noopener" data-i="bAll">네이버에서 전체 보기 ↗</a></div>
+</section>
+
 <section class="online" id="online" aria-labelledby="onH">
   <div class="online-head rv">
     <p class="label">Reviews &amp; Social</p>
@@ -632,7 +690,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   ];
 
   const T={
-    en:{n7:'Reviews',naverP:'NAVER Place ↗',onH:'Stories from our guests',onB:'See Cheongwoo today through visitor reviews on NAVER Place and Kakao Map, blog posts and Instagram photos.',l1:'NAVER Place',l1s:'Hours · menu · booking · directions',l2:'NAVER visitor reviews',l2s:'Receipt-verified reviews and photos',l3:'Blog reviews',l3s:'Posts about the set meal and sashimi',l4:'Kakao Map reviews',l4s:'Ratings and reviews',l5s:'Guests’ photos on Instagram',tag:'When you post, tag',n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
+    en:{n8:'Blog',vRH:'In our guests’ words',vS:'Kakao Map rating · 29 reviews (Dec 2026)',vN:'* Excerpts from public reviews on Kakao Map (in Korean). See full reviews on Kakao Map and NAVER Place.',bH:'Cheongwoo on the blogs',bB:'Blog posts by guests who visited. Tap a title to read the original (Korean).',bSt:'blog reviews',bMore:'Show more',bAll:'See all on NAVER ↗',n7:'Reviews',naverP:'NAVER Place ↗',onH:'Stories from our guests',onB:'See Cheongwoo today through visitor reviews on NAVER Place and Kakao Map, blog posts and Instagram photos.',l1:'NAVER Place',l1s:'Hours · menu · booking · directions',l2:'NAVER visitor reviews',l2s:'Receipt-verified reviews and photos',l3:'Blog reviews',l3s:'Posts about the set meal and sashimi',l4:'Kakao Map reviews',l4s:'Ratings and reviews',l5s:'Guests’ photos on Instagram',tag:'When you post, tag',n1:'About',n2:'Courses',n3:'Full menu',n4:'Drinks',n5:'Gallery',n6:'Visit',call:'Call to reserve',seeMenu:'See full menu',
       h1:'Upstairs in a Haeundae alley, past the noren —<br><em>thick-cut sashimi</em> and a glass.',
       hero:'The owner-chef cuts the day’s fish generously; set meals arrive one plate at a time. A quiet late night in Haeundae.',
       hours:'Mon–Sat 17:30 – 23:40',hfSig:'Assorted sashimi for 2 · 70,000',hfAcc:'11 min walk, Haeundae Stn exit 7',
@@ -654,7 +712,7 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
       pin:'Alley north of Haeundae Beach, 2nd floor. Look for the noren and lantern.',r1:'From Haeundae Stn exit 7',r1s:'About 690 m from exit 7 — an 11-minute walk.',
       r2:'From Haeundae Beach',r2s:'A few steps inland from the beach — perfect after a seaside walk.',r3:'By car',r3s:'Parking in front of the building. Call ahead on weekend evenings.',
       top:'Top ↑',credit:'Menu, prices and hours per Kakao Map listing (Dec 2026); subject to change.',fabMenu:'Menu'},
-    ja:{n7:'口コミ',naverP:'NAVERプレイス ↗',onH:'お客様の声',onB:'NAVERプレイスやカカオマップの口コミ、ブログ、Instagramの写真で今の靑雨をご覧ください。',l1:'NAVERプレイス',l1s:'営業情報 · メニュー · 予約 · ルート',l2:'NAVER 来店レビュー',l2s:'レシート認証の口コミと写真',l3:'ブログの口コミ',l3s:'定食・刺身の来店記',l4:'カカオマップの口コミ',l4s:'評価と口コミ',l5s:'Instagramに投稿された写真',tag:'投稿の際はぜひ',n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
+    ja:{n8:'ブログ',vRH:'お客様のひとこと',vS:'カカオマップ評価 · 口コミ29件（2026年12月現在）',vN:'※カカオマップの公開口コミから一部を抜粋（韓国語）。全文はカカオマップ・NAVERプレイスでご覧ください。',bH:'ブログで紹介された靑雨',bB:'来店した方々のブログ記事です。タイトルから原文（韓国語）へ。',bSt:'件のブログ口コミ',bMore:'もっと見る',bAll:'NAVERですべて見る ↗',n7:'口コミ',naverP:'NAVERプレイス ↗',onH:'お客様の声',onB:'NAVERプレイスやカカオマップの口コミ、ブログ、Instagramの写真で今の靑雨をご覧ください。',l1:'NAVERプレイス',l1s:'営業情報 · メニュー · 予約 · ルート',l2:'NAVER 来店レビュー',l2s:'レシート認証の口コミと写真',l3:'ブログの口コミ',l3s:'定食・刺身の来店記',l4:'カカオマップの口コミ',l4s:'評価と口コミ',l5s:'Instagramに投稿された写真',tag:'投稿の際はぜひ',n1:'靑雨',n2:'コース',n3:'お品書き',n4:'お酒',n5:'ギャラリー',n6:'アクセス',call:'電話予約',seeMenu:'お品書きを見る',
       h1:'海雲台の路地の二階、暖簾の向こうで<br><em>厚切りの刺身</em>と一杯を。',
       hero:'店主がその日の魚を大きく切り、定食は一皿ずつ順にお出しします。静かに語らえる海雲台の夜。',
       hours:'月–土 17:30 – 23:40',hfSig:'刺身盛り合わせ 2人前 70,000',hfAcc:'海雲台駅7番出口 徒歩11分',
@@ -715,6 +773,23 @@ footer .credit{grid-column:1/-1;font-size:11px;color:var(--dim);border-top:1px s
   lb.querySelector('.x').onclick=closeLb;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
   lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
   document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+  /* ---------- reviews & blog ---------- */
+  const REVIEWS=[{"d": "2026-08-16", "s": 5, "u": "콩", "t": "사시미가 넘 맛있었어요! 셰프님도 친절하시고, 양도 많고 추천합니다."}, {"d": "2026-04-30", "s": 5, "u": "뉴욕타이머", "t": "재료를 전혀 안 아끼심. 7만원에 어떻게 이런 세트가 나오는지 의아할 정도."}, {"d": "2025-08-16", "s": 5, "u": "hellohellolo", "t": "정말 다른 곳과 비교되는 맛이라 너무 기억에 남네요. 강추에요."}, {"d": "2025-04-30", "s": 5, "u": "SKH", "t": "해운대에서 2차를 고민한다면 주저 없이 청우로. 기본 안주부터 모둠회까지 만족."}, {"d": "2024-02-25", "s": 5, "u": "구름위술잔", "t": "두툼한 숙성회. 신선한 성게알. 한 점 한 점 아까웠습니다."}, {"d": "2023-06-13", "s": 5, "u": "지구여행자", "t": "두툼한 참치 사시미에, 근래 먹은 대하튀김 중 가장 바삭했습니다."}, {"d": "2023-06-18", "s": 5, "u": "정예린", "t": "오마카세 먹었는데 너무 맛있어서 추천드립니다. 감동 그 자체."}, {"d": "2023-05-17", "s": 5, "u": "눈굴리는누누", "t": "회가 진짜 쫀득하고 크기도 손바닥 절반만 함. 분위기 넘 좋아요."}];
+  const BLOGS=[{"d": "2026-11-30", "a": "네이버 블로그", "t": "해운대선술집 조용하게 한잔하며 즐긴 청우 정식", "u": "https://blog.naver.com/k018684/224498326137"}, {"d": "2026-11-30", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 일식집 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224498467909"}, {"d": "2026-11-30", "a": "쟤로변해쓰!", "t": "해운대 이자카야 차가운 사시미부터 따뜻한 요리까지 이어진 청우", "u": "https://blog.naver.com/zerobene/224498321832"}, {"d": "2026-11-27", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 오랜만에 만난 친구와 사시미와 전복으로 여유롭게 식사한 청우", "u": "https://blog.naver.com/fkdlxls11/224495117861"}, {"d": "2026-11-27", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 기억에 남았던 청우", "u": "https://blog.naver.com/been9208/224495114441"}, {"d": "2026-11-23", "a": "Hi! 천고마비의 계절", "t": "조용한 저녁이 좋았던 해운대 청우 모듬 사시미 후기", "u": "https://blog.naver.com/jajeong11/224488951561"}, {"d": "2026-11-01", "a": "낭만곰의 오토워시 디테일링.", "t": "해운대 청우 이자카야｜비 오는 듯한 분위기, 두툼한 참치와 숙성회로 즐긴 2차", "u": "https://blog.naver.com/ldhbjh/224460285424"}, {"d": "2026-10-27", "a": "만두피's daily", "t": "해운대이자까야 큼지막한 모듬 사시미와 찐 전복이 인상적인 청우", "u": "https://blog.naver.com/manpujeog/224452244865"}, {"d": "2026-10-21", "a": "만두피's daily", "t": "해운대이자까야맛집 큼지막한 모듬 사시미와 찐 전복이 기억에 남은 청우", "u": "https://blog.naver.com/manpujeog/224445567626"}, {"d": "2026-10-14", "a": "갓생 살기 프로젝트", "t": "해운대이자까야 친구와 조용히 사시미와 전복 즐긴 고급스러운 청우", "u": "https://blog.naver.com/fkdlxls11/224440687732"}, {"d": "2026-10-12", "a": "rlaskarn2597님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남는 청우", "u": "https://blog.naver.com/rlaskarn2597/224435193736"}, {"d": "2026-10-07", "a": "렛츠게릿온~! 맛집 고고씽~", "t": "해운대일식코스 한 점의 크기부터 달랐던 청우 정식", "u": "https://blog.naver.com/been9208/224433119250"}, {"d": "2026-10-05", "a": "니도맛있나? 나도 맛있다!", "t": "해운대 이자카야 천천히 코스처럼 즐긴 청우 정식", "u": "https://blog.naver.com/massida1/224431158407"}, {"d": "2026-09-30", "a": "haelyun282님의블로그", "t": "해운대이자까야 큼지막한 사시미가 기억에 남은 청우", "u": "https://blog.naver.com/haelyun282/224424835417"}, {"d": "2026-09-29", "a": "갓생 살기 프로젝트", "t": "해운대 일본식선술집 차분하게 코스처럼 즐긴 청우", "u": "https://blog.naver.com/fkdlxls11/224423909839"}, {"d": "2026-09-29", "a": "어쩔저쩔티비~", "t": "해운대일식코스요리 천천히 이어지는 청우 정식", "u": "https://blog.naver.com/hus0911/224423889296"}, {"d": "2026-09-14", "a": "일상만큼은 king받지 않는 내 일기", "t": "해운대 이자까야 한 점씩 천천히 즐긴 청우 정식", "u": "https://blog.naver.com/gohibi2026/224402781123"}, {"d": "2026-09-01", "a": "세상은 넓고 먹을건 많다", "t": "[내돈내산] 부산여행 / 해운대맛집 / 해운대이자카야 / 해운대오마카세 '청우'", "u": "https://blog.naver.com/enjoymylife19/224397008814"}, {"d": "2026-08-27", "a": "유림이의 블로그", "t": "해운대 이자까야 한 접시씩 천천히 즐겼던 청우 정식", "u": "https://blog.naver.com/youelim/224391334299"}, {"d": "2026-07-30", "a": "Daily Weekly -!", "t": "부산 해운대 이자카야 청우 내돈내산 안키모를 꼭 주문하세요", "u": "https://blog.naver.com/szoo1122/224362484992"}, {"d": "2026-07-14", "a": "내 폰 속 사진들 탈출기", "t": "[해운대] '청우' 이자카야 후기｜청우정식 7만원, 가족모임으로 좋았던 해운대 맛집", "u": "https://blog.naver.com/a-shot-chu/224346369029"}, {"d": "2026-06-15", "a": "GOMI_KONG", "t": "미식 노트#301 [부산/해운대] 청우 - 모둠사시미, 병어구이", "u": "https://blog.naver.com/gomi_kong/224316290942"}, {"d": "2026-05-23", "a": "역마살 J", "t": "[부산/해운대] 이자카야 청우 추천", "u": "https://blog.naver.com/sun_flower1115/224294523197"}, {"d": "2026-05-03", "a": "녹차", "t": "해운대 데이트 이자카야 청우 맛과 분위기 모두 만족스러워요", "u": "https://blog.naver.com/matcha_2943/224271096412"}, {"d": "2026-03-31", "a": "욤욤시스터즈, 오늘은 어디?", "t": "스끼다시 말고 회에 집중하고 싶을 때, 해운대 청우", "u": "https://blog.naver.com/yammysisters/224235065870"}, {"d": "2026-03-17", "a": "뭉디의 일상 기록", "t": "해운대 | 고급스러운 심야 식당 이자카야 숙성회 맛집 청우", "u": "https://blog.naver.com/ji__cloud/224219440776"}, {"d": "2026-02-24", "a": "쏠리몰리", "t": "해운대 고급진 이자카야, [청우]에서 청우 정식 먹고왔어요 / 내돈내산 후기", "u": "https://blog.naver.com/sollii-/224193846891"}, {"d": "2026-01-27", "a": "김갱의 일상 이야기", "t": "부산 해운대 분위기 좋은 심야식당 같은 이자카야 “청우“", "u": "https://blog.naver.com/kh7759/224161794250"}, {"d": "2025-12-31", "a": "돈 쓰는게 취미 글 쓰는게 특기인 30대 직장인", "t": "부산맛집 해운대 근처 조용하게 담소나누기 좋은 이자까야 '청우'", "u": "https://blog.naver.com/kimdang22_/224127786992"}, {"d": "2025-11-05", "a": "O리의 여행 다이어리", "t": "부산 숙성회 맛집 해운대 이자카야 청우 내돈내산 솔직후기", "u": "https://blog.naver.com/sj330035/224064387989"}, {"d": "2025-08-30", "a": "서일메디컬그룹 블로그", "t": "해운대 이자카야 청우 술집 맛집 중 숨겨진 보석 같은 곳", "u": "https://blog.naver.com/seoilmedi/223988816918"}, {"d": "2025-07-17", "a": "어느날의 기록", "t": "[부산 해운대] 먹어본 메로구이 중 1등 / 모든메뉴가 맛있는 청우", "u": "https://blog.naver.com/opl0709/223936606741"}, {"d": "2025-04-10", "a": "마마쭈", "t": "해운대에서 만나는 전통 일본식 술집 '청우 이자카야'", "u": "https://blog.naver.com/hee049/223828465389"}, {"d": "2025-03-16", "a": "지니로그", "t": "부산 이자카야 / 해운대 청우 / 해운대 술집 / 부산 사시미 / 청우 메뉴", "u": "https://blog.naver.com/dbwls1423/223798047306"}, {"d": "2025-03-11", "a": "맛집", "t": "부산 해운대 맛집 청우 주차 영업시간 정보", "u": "https://blog.naver.com/donggoo9610/223789756636"}, {"d": "2025-02-03", "a": "토마토의 노트,", "t": "코스로 즐기는 해운대 이자카야 술집 청우", "u": "https://blog.naver.com/to_matto/223734537901"}, {"d": "2024-12-02", "a": "영원히 꿈꾸고 싶은 나라 파랑새", "t": "해운대 이자카야 청우 : 시메사바 모듬사시미 맛집", "u": "https://blog.naver.com/bethanyk/223679222672"}, {"d": "2024-11-20", "a": "봉순일기", "t": "해운대 이자카야 청우 청우정식 오마카세 후기", "u": "https://blog.naver.com/hando_0/223666992682"}, {"d": "2024-11-07", "a": "강한아줌마", "t": "해운대찐맛집 / 청우 / 운영시간 가격 주차 리뷰", "u": "https://blog.naver.com/wwww2622/223650883938"}, {"d": "2024-10-26", "a": "나의 맛집 여행기", "t": "부산 해운대 해수욕장 이자카야 사시미 찐 맛집 청우", "u": "https://blog.naver.com/jyback0813/223634518376"}, {"d": "2024-07-13", "a": "daxomyy 다죠미", "t": "[부산 맛집] 해운대 이자카야 리뷰ㅣ청우 :: 최고의 숙성회 맛집", "u": "https://blog.naver.com/dazomiii/223511521785"}, {"d": "2024-06-19", "a": "친친 블로그", "t": "해운대 숙성 사시미 맛집 이자카야 청우", "u": "https://blog.naver.com/huei1984/223483697246"}, {"d": "2024-05-30", "a": "울산에서 한의원을 하는 서울남자", "t": "해운대 이자카야 청우에서 부산 놀러온 친구와 술한잔 했습니다", "u": "https://blog.naver.com/jellee972/223463923815"}, {"d": "2024-04-29", "a": "GROW-IN 글로인", "t": "(해운대 이자카야) 해운대 사시미맛집 청우", "u": "https://blog.naver.com/yhl4793/223431116833"}, {"d": "2024-03-09", "a": "오늘, 하루", "t": "해운대 사시미맛집 이자카야 청우", "u": "https://blog.naver.com/120829_/223377999801"}, {"d": "2024-01-11", "a": "오늘 1900C", "t": "사시미 좋아하면 모를수가 없는 그 곳! 해운대 청우", "u": "https://blog.naver.com/1900c_/223319005361"}, {"d": "2023-12-26", "a": "새로운 시작 또 다른 세상", "t": "부산 해운대 맛집 분위기 좋은 이자카야 청우", "u": "https://blog.naver.com/buddygood/223303183715"}, {"d": "2023-12-25", "a": "맛탐방 여행탐방 신혼일기", "t": "부산 해운대 이자카야 <청우> 내돈내산 찐맛집 리뷰", "u": "https://blog.naver.com/wldbs1414/223302520235"}, {"d": "2023-12-25", "a": "all about Busan", "t": "부산 해운대 이자카야 청우 현지인 추천 맛집", "u": "https://blog.naver.com/serenity203/223302808463"}];
+  document.getElementById('vrail').innerHTML=REVIEWS.map(r=>`<article class="vcard"><p>${esc(r.t)}</p><div class="vf"><span>${esc(r.u)} · ${esc(r.d.slice(0,7).replace('-','.'))}</span><span class="st" aria-label="별점 ${r.s}">${'★'.repeat(r.s)}</span></div></article>`).join('');
+  const blist=document.getElementById('blist'),bMore=document.getElementById('bMore'),bq=document.getElementById('bq');
+  document.getElementById('bCount').textContent=BLOGS.length;
+  let shown=8;
+  const newest=BLOGS[0]?Date.parse(BLOGS[0].d):0;
+  const renderBlogs=()=>{const q=(bq.value||'').trim().toLowerCase();
+    const list=q?BLOGS.filter(b=>(b.t+' '+b.a).toLowerCase().includes(q)):BLOGS;
+    const view=q?list:list.slice(0,shown);
+    blist.innerHTML=view.length?view.map(b=>{const fresh=(newest-Date.parse(b.d))<1209600000;return `<li><a href="${esc(b.u)}" target="_blank" rel="noopener"><time datetime="${esc(b.d)}">${esc(b.d.replace(/-/g,'.'))}</time><b>${fresh?'<span class="new">NEW</span>':''}${esc(b.t)}</b><small>${b.a==='네이버 블로그'?'네이버 블로그':esc(b.a)+' · 네이버 블로그'}</small><span class="ar" aria-hidden="true">↗</span></a></li>`}).join(''):'<li class="bempty">검색 결과가 없습니다.</li>';
+    bMore.hidden=!!q||shown>=list.length;};
+  bMore.addEventListener('click',()=>{shown+=12;renderBlogs()});
+  bq.addEventListener('input',renderBlogs);
+  renderBlogs();
 
   /* ---------- i18n ---------- */
   const nodes=[...document.querySelectorAll('[data-i]')];const ko=new Map(nodes.map(n=>[n,n.innerHTML]));
